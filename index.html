@@ -139,9 +139,9 @@
     </div>
   </div>
 
-  <!-- PERSISTENT RETRO HUD / INVENTORY HEADER -->
-  <header class="sticky top-0 z-50 bg-black text-white p-4 border-b-4 border-black">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+  <!-- PERSISTENT RETRO HUD / INVENTORY HEADER WITH BLUR EFFECT -->
+  <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md text-white p-4 border-b-4 border-black transition-all duration-300">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 relative">
       
       <!-- Top HUD Stats -->
       <div class="flex flex-wrap items-center justify-center gap-6">
@@ -184,6 +184,37 @@
         <button id="btn-sound" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-yellow-400 rounded flex items-center justify-center text-white text-sm transition-colors" title="Toggle 8-Bit sound effects">
           <i id="sound-icon" class="fa-solid fa-volume-high"></i>
         </button>
+
+        <!-- HAMBURGER MENU BUTTON -->
+        <button id="btn-hamburger" onclick="toggleHamburger()" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-yellow-400 rounded flex items-center justify-center text-white text-sm transition-colors" title="Menu Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- RETRO HAMBURGER DROPDOWN OVERLAY -->
+      <div id="hamburger-dropdown" class="hidden absolute top-full right-4 mt-2 bg-black border-4 border-white text-white p-4 font-retro text-[10px] w-64 shadow-[8px_8px_0_#000] z-50">
+        <ul class="space-y-4">
+          <li>
+            <button onclick="scrollToSection('skills-world'); toggleHamburger();" class="w-full text-left hover:text-yellow-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-cubes text-yellow-400"></i> WORLD 1-2: SKILLS
+            </button>
+          </li>
+          <li>
+            <button onclick="scrollToSection('experience-world'); toggleHamburger();" class="w-full text-left hover:text-green-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-network-wired text-green-400"></i> WORLD 1-3: EXPERIENCE
+            </button>
+          </li>
+          <li>
+            <button onclick="scrollToSection('hackathon-world'); toggleHamburger();" class="w-full text-left hover:text-purple-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-purple-400"></i> WORLD 1-4: HACKATHONS
+            </button>
+          </li>
+          <li>
+            <button onclick="scrollToSection('education-certs-section'); toggleHamburger();" class="w-full text-left hover:text-blue-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-blue-400"></i> WORLD 1-5: CREDENTIALS
+            </button>
+          </li>
+        </ul>
       </div>
 
     </div>
@@ -411,14 +442,32 @@
         </p>
       </div>
 
-      <!-- Experience Interfaces Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-8">
+      <!-- Experience Interfaces Grid (UPDATED TO INCLUDE HOLANI) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
         
-        <!-- Stage 1: Solace -->
+        <!-- Stage 1: Holani (FDE) -->
+        <div class="flex flex-col items-center text-center">
+          <div onclick="slideIntoPipe('holani-info')" class="group cursor-pointer flex flex-col items-center">
+            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 1</span>
+            <div class="w-36 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
+              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-purple-400 font-retro text-[8px]">HOLANI</div>
+              <div class="flex gap-2 mt-3">
+                <div class="w-4 h-4 bg-red-600 rounded-full border-2 border-black animate-pulse"></div>
+                <div class="w-8 h-2 bg-yellow-500 border border-black rounded"></div>
+              </div>
+            </div>
+          </div>
+          <h4 class="text-lg font-black mt-4">FDE (Contract)</h4>
+          <span class="text-xs text-yellow-300 font-retro">June 2026 -- Present</span>
+          <p class="text-xs text-slate-300 max-w-[200px] mt-2 leading-relaxed font-sans-custom">
+            Architecting and building a scalable AI ecosystem from scratch.
+          </p>
+        </div>
+
+        <!-- Stage 2: Solace -->
         <div class="flex flex-col items-center text-center">
           <div onclick="slideIntoPipe('solace-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 1</span>
-            <!-- Retro console button box -->
+            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 2</span>
             <div class="w-36 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
               <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">SOLACE</div>
               <div class="flex gap-2 mt-3">
@@ -429,17 +478,17 @@
           </div>
           <h4 class="text-lg font-black mt-4">Solace Consultant</h4>
           <span class="text-xs text-yellow-300 font-retro">Feb 2026 -- April 2026</span>
-          <p class="text-xs text-slate-300 max-w-xs mt-2 leading-relaxed font-sans-custom">
+          <p class="text-xs text-slate-300 max-w-[200px] mt-2 leading-relaxed font-sans-custom">
             Managed enterprise platform monitoring, daily operational routines, and optimized messaging infrastructure setups.
           </p>
         </div>
 
-        <!-- Stage 2: IESoftek -->
+        <!-- Stage 3: IESoftek -->
         <div class="flex flex-col items-center text-center">
           <div onclick="slideIntoPipe('iesoftek-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 2</span>
+            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 3</span>
             <div class="w-36 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
-              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">IESOFTEK</div>
+              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-blue-400 font-retro text-[8px]">IESOFTEK</div>
               <div class="flex gap-2 mt-3">
                 <div class="w-4 h-4 bg-red-600 rounded-full border-2 border-black animate-pulse"></div>
                 <div class="w-8 h-2 bg-yellow-500 border border-black rounded"></div>
@@ -448,15 +497,15 @@
           </div>
           <h4 class="text-lg font-black mt-4">DevOps Engineer</h4>
           <span class="text-xs text-yellow-300 font-retro">April 2024 -- Feb 2026</span>
-          <p class="text-xs text-slate-300 max-w-xs mt-2 leading-relaxed font-sans-custom">
+          <p class="text-xs text-slate-300 max-w-[200px] mt-2 leading-relaxed font-sans-custom">
             Directed AWS cloud systems governance, built automated monitoring scripts, and managed Kubernetes delivery environments.
           </p>
         </div>
 
-        <!-- Stage 3: Sapphire -->
+        <!-- Stage 4: Sapphire -->
         <div class="flex flex-col items-center text-center">
           <div onclick="slideIntoPipe('sapphire-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 3</span>
+            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 4</span>
             <div class="w-36 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
               <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">SAPPHIRE</div>
               <div class="flex gap-2 mt-3">
@@ -467,7 +516,7 @@
           </div>
           <h4 class="text-lg font-black mt-4">Cloud Associate</h4>
           <span class="text-xs text-yellow-300 font-retro">April 2022 -- Sept 2023</span>
-          <p class="text-xs text-slate-300 max-w-xs mt-2 leading-relaxed font-sans-custom">
+          <p class="text-xs text-slate-300 max-w-[200px] mt-2 leading-relaxed font-sans-custom">
             Supported cloud migration architectures across multi-hosting spaces (AWS/Azure) and designed perimeter VPC barriers.
           </p>
         </div>
@@ -483,7 +532,7 @@
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Left Side: Castle Graphic with 5. ANIME OF CUP -->
+        <!-- Left Side: Castle Graphic with ANIME OF CUP -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-80 h-80 bg-neutral-800 border-4 border-black flex flex-col justify-end items-center p-4 shadow-[8px_8px_0_#000]">
             <!-- Battlements -->
@@ -493,7 +542,7 @@
               <div class="w-12 h-16 bg-neutral-700 border-4 border-black border-t-0"></div>
             </div>
             
-            <!-- 5. INTERACTIVE ANIME CHROME TROPHY CUP -->
+            <!-- INTERACTIVE ANIME CHROME TROPHY CUP -->
             <div class="absolute top-20 flex flex-col items-center justify-center animate-cup">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-400 fill-yellow-400 drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
                 <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
@@ -554,7 +603,7 @@
   </section>
 
   <!-- SUMMARY AREA: EDUCATION & CERTIFICATIONS INVENTORY -->
-  <section class="py-24 bg-amber-100 border-b-4 border-black relative z-10 px-4">
+  <section id="education-certs-section" class="py-24 bg-amber-100 border-b-4 border-black relative z-10 px-4">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
       
       <!-- Education Log -->
@@ -648,6 +697,19 @@
   <!-- FLOATING ACTION TOASTS -->
   <div id="toast-container" class="fixed bottom-4 left-4 z-40 space-y-2 pointer-events-none"></div>
 
+  <!-- MARIO WARP PIPE SCROLL TO TOP WIDGET -->
+  <button id="btn-scroll-top" onclick="scrollToTop()" class="hidden fixed bottom-6 right-6 z-40 nes-btn bg-yellow-400 hover:bg-yellow-500 p-3 rounded flex flex-col items-center justify-center animate-bob transition-all duration-300 shadow-xl" style="width: 60px; height: 65px;">
+    <!-- Tiny Vector Mario Jumper -->
+    <svg width="18" height="24" viewBox="0 0 24 32" class="mb-1 pointer-events-none">
+      <rect x="4" y="0" width="16" height="8" fill="#EF4444" />
+      <rect x="2" y="6" width="20" height="3" fill="#EF4444" />
+      <rect x="4" y="9" width="14" height="8" fill="#FFCCA4" />
+      <rect x="16" y="11" width="4" height="4" fill="#000" />
+      <rect x="4" y="17" width="16" height="7" fill="#1D4ED8" />
+    </svg>
+    <span class="font-retro text-[7px] text-black">TOP</span>
+  </button>
+
   <!-- FOOTER -->
   <footer class="bg-black text-slate-400 text-center py-8 text-xs font-retro border-t-4 border-black relative z-10">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -728,6 +790,17 @@
 
     // --- GAME WORLD DATA STORE (Keywords matched with Resume) ---
     const experienceDb = {
+      holani: {
+        title: "FDE (CONTRACT)",
+        subtitle: "Holani, Mumbai | June 2026 -- Present",
+        icon: "fa-brain",
+        body: `
+          <ul class="list-disc list-inside space-y-2">
+            <li>Architecting and building a scalable AI ecosystem from scratch.</li>
+            <li>Integrating robust cloud infrastructure to support advanced AI models and data pipelines.</li>
+          </ul>
+        `
+      },
       solace: {
         title: "SOLACE CONSULTANT",
         subtitle: "Solace, Mumbai | Feb 2026 -- April 2026",
@@ -844,21 +917,49 @@
       }, 5000);
     }
 
-    // --- 3. CHARACTER ANIMATION & SLIDER MOVEMENT CONTROLLER ---
+    // --- CHARACTER ANIMATION & SLIDER MOVEMENT CONTROLLER ---
     const mario = document.getElementById('mario-companion');
     const luigi = document.getElementById('luigi-companion');
+    const scrollTopBtn = document.getElementById('btn-scroll-top');
     
     window.addEventListener('scroll', () => {
       const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
       
       // Mario controls position tracking dynamically
       const marioLeft = Math.min(Math.max(scrollPercent * 80, 5), 80);
-      mario.style.left = `${marioLeft}%`;
+      if (mario) mario.style.left = `${marioLeft}%`;
       
       // Luigi floats tracking staggered position behind Mario
       const luigiLeft = Math.min(Math.max((scrollPercent * 80) + 10, 15), 90);
-      luigi.style.left = `${luigiLeft}%`;
+      if (luigi) luigi.style.left = `${luigiLeft}%`;
+
+      // SHOW SCROLL TO TOP WIDGET IF USER SCROLLS DOWN
+      if (window.scrollY > 350) {
+        scrollTopBtn.classList.remove('hidden');
+        scrollTopBtn.classList.add('flex');
+      } else {
+        scrollTopBtn.classList.add('hidden');
+        scrollTopBtn.classList.remove('flex');
+      }
     });
+
+    // --- SCROLL TO TOP WITH Retro Jump sound ---
+    function scrollToTop() {
+      synth.playJump();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // --- HAMBURGER TOGGLE CONTROLLER ---
+    const hamburgerDropdown = document.getElementById('hamburger-dropdown');
+    function toggleHamburger() {
+      synth.playCoin();
+      if (hamburgerDropdown) {
+        hamburgerDropdown.classList.toggle('hidden');
+      }
+    }
   </script>
 </body>
 </html>
