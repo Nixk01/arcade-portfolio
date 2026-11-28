@@ -3,879 +3,1117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nikunj Arvind Jadhav | DevOps Arcade</title>
-  
-  <!-- Tailwind CSS -->
+  <title>Nikunj Arvind Jadhav | DevOps Engineer & SRE Operations</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Retro & Modern Typography -->
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
   <style>
+    :root {
+      --sky-blue: #5c94fc;
+      --ground-brown: #c84c0c;
+      --ground-tan: #f8b888;
+      --block-gold: #fac000;
+      --block-used: #8c4800;
+      --pipe-green: #00a800;
+    }
+
     body {
-      background-color: #5c94fc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sky-blue);
+      color: #0f172a;
+      overflow-x: hidden;
       image-rendering: pixelated;
     }
-    .font-retro { font-family: 'Press Start 2P', monospace; }
-    .font-mono-custom { font-family: 'Share Tech Mono', monospace; }
-    .font-sans-custom { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* NES Custom Styling */
-    .nes-border { border: 4px solid #000; box-shadow: 0 6px 0 #000; }
-    .nes-border-sm { border: 3px solid #000; box-shadow: 0 4px 0 #000; }
+    .font-retro {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    .crt-overlay {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%);
+      background-size: 100% 4px;
+    }
+
+    /* NES Retro Borders & Shadows */
+    .nes-box {
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0px #000;
+    }
+
     .nes-btn {
-      position: relative;
-      background-color: #fff;
       border: 4px solid #000;
       box-shadow: 0 4px 0 #000;
-      transition: all 0.1s ease;
+      transition: transform 0.1s, box-shadow 0.1s;
     }
     .nes-btn:active {
       transform: translateY(4px);
       box-shadow: 0 0px 0 #000;
     }
-    
-    /* CRT Scanline overlay */
-    .crt-effect { position: relative; }
-    .crt-effect::before {
-      content: " ";
-      display: block;
-      position: absolute;
-      top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
-      z-index: 10;
-      background-size: 100% 4px;
-      pointer-events: none;
+
+    /* Question Block Styling */
+    .q-block {
+      background-color: #f89858;
+      border: 4px solid #000;
+      box-shadow: inset -4px -4px 0px #c84c0c, inset 4px 4px 0px #fcbcb0, 6px 6px 0px #000;
+      transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+    .q-block:hover {
+      transform: translateY(-4px);
+    }
+    .q-block.hit {
+      animation: blockBump 0.25s ease;
+    }
+    .q-block.used {
+      background-color: var(--block-used);
+      box-shadow: inset -4px -4px 0px #4c2400, inset 4px 4px 0px #b86818, 6px 6px 0px #000;
     }
 
-    /* Floating & Spinning Trophy Cup Animation */
-    @keyframes cupAnimate {
-      0%, 100% { transform: translateY(0) scale(1); filter: hue-rotate(0deg); }
-      50% { transform: translateY(-12px) scale(1.05); filter: hue-rotate(180deg); }
+    @keyframes blockBump {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+      100% { transform: translateY(0); }
     }
-    .animate-cup { animation: cupAnimate 2.5s ease-in-out infinite; }
 
-    /* Floating Animations */
-    @keyframes bob {
+    /* Running Mario Hero Animation */
+    @keyframes marioRunAcross {
+      0% { left: -60px; transform: scaleX(1); }
+      48% { left: calc(100% + 20px); transform: scaleX(1); }
+      50% { left: calc(100% + 20px); transform: scaleX(-1); }
+      98% { left: -60px; transform: scaleX(-1); }
+      100% { left: -60px; transform: scaleX(1); }
+    }
+
+    @keyframes runLegBob {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-4px); }
     }
-    .animate-bob { animation: bob 2s ease-in-out infinite; }
 
-    /* Cloud Parallax */
-    @keyframes cloudScroll {
-      0% { transform: translateX(105vw); }
-      100% { transform: translateX(-20vw); }
-    }
-    .animate-cloud-slow { animation: cloudScroll 60s linear infinite; }
-    .animate-cloud-fast { animation: cloudScroll 35s linear infinite; }
-
-    /* Custom Mario Image Running Animation */
-    @keyframes marioRun {
-      0% { left: -20%; }
-      100% { left: 110%; }
-    }
-    .animate-mario-run {
+    .hero-mario-runner {
       position: absolute;
-      bottom: 10px; /* Sits just above the ground block */
-      animation: marioRun 12s linear infinite;
-      z-index: 20;
+      bottom: 0;
+      animation: marioRunAcross 18s linear infinite;
+    }
+    .hero-mario-sprite {
+      animation: runLegBob 0.25s steps(2) infinite;
     }
 
-    /* Block Bouncing Animation on hit */
-    .bounce-hit { animation: blockBounce 0.2s ease; }
-    @keyframes blockBounce {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(0.9) translateY(-10px); }
+    /* Parallax Clouds */
+    @keyframes cloudDrift {
+      0% { transform: translateX(-150px); }
+      100% { transform: translateX(100vw); }
+    }
+    .cloud-1 { animation: cloudDrift 45s linear infinite; }
+    .cloud-2 { animation: cloudDrift 65s linear infinite; animation-delay: -20s; }
+
+    /* Mushroom Power-Up Animation */
+    @keyframes mushroomDrop {
+      0% { transform: translateY(-40px) scale(0.5); opacity: 0; }
+      30% { transform: translateY(0px) scale(1); opacity: 1; }
+      70% { transform: translateY(60px) translateX(20px); opacity: 1; }
+      100% { transform: translateY(90px) translateX(0px); opacity: 0; }
+    }
+    .animate-mushroom {
+      animation: mushroomDrop 0.9s ease-in forwards;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 12px; }
-    ::-webkit-scrollbar-track { background: #000; }
-    ::-webkit-scrollbar-thumb { background: #fff; border: 3px solid #000; }
+    /* Power-up Flash */
+    @keyframes powerFlash {
+      0%, 100% { filter: brightness(1); }
+      25% { filter: brightness(2.5) hue-rotate(90deg); }
+      50% { filter: brightness(0.5); }
+      75% { filter: brightness(2.5) hue-rotate(-90deg); }
+    }
+    .mario-flash {
+      animation: powerFlash 0.5s ease-in-out;
+    }
+
+    /* Retro Ground Pattern */
+    .mario-ground {
+      background-color: var(--ground-brown);
+      background-image: 
+        linear-gradient(90deg, #000 4px, transparent 4px),
+        linear-gradient(0deg, #000 4px, transparent 4px);
+      background-size: 32px 32px;
+      border-top: 6px solid var(--ground-tan);
+      box-shadow: inset 0 4px 0 #000;
+    }
+
+    /* Stage Flagpole Pop-up */
+    .stage-flag {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateY(45px);
+    }
+    .stage-flag.raised {
+      transform: translateY(0px);
+    }
+
+    /* Day / Night Theme Transitions & Night Mode Overrides */
+    body, section, footer, .hero-summary-card, .hero-headline {
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    #hero-section {
+      background-color: #5c94fc;
+    }
+
+    body.night-mode {
+      --sky-blue: #090d16;
+      --ground-brown: #1e3a5f;
+      --ground-tan: #64748b;
+    }
+
+    body.night-mode #hero-section {
+      background-color: #090d16;
+      background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px);
+      background-size: 180px 180px, 110px 110px;
+      background-position: 0 0, 40px 60px;
+    }
+
+    body.night-mode .hero-headline {
+      color: #f8fafc;
+    }
+
+    body.night-mode .hero-summary-card {
+      background-color: rgba(15, 23, 42, 0.85);
+      border-color: #64748b;
+      color: #e2e8f0;
+    }
+
+    body.night-mode .hero-summary-card p {
+      color: #f1f5f9;
+    }
+
+    body.night-mode .hero-summary-card span.highlight-years {
+      color: #0f172a;
+    }
+
+    body.night-mode .hero-contact-info {
+      color: #e2e8f0;
+    }
+
+    body.night-mode .hero-contact-info i.fa-location-dot {
+      color: #f87171;
+    }
+
+    body.night-mode .hero-contact-info i.fa-phone {
+      color: #4ade80;
+    }
+
+    body.night-mode .hero-contact-info i.fa-envelope {
+      color: #60a5fa;
+    }
+
+    body.night-mode #skills {
+      background-color: #131c31;
+      color: #f8fafc;
+    }
+
+    body.night-mode #skills h2,
+    body.night-mode #skills .skill-title-text {
+      color: #ffffff;
+    }
+
+    body.night-mode #skills p {
+      color: #cbd5e1;
+    }
+
+    body.night-mode #skill-arena-box {
+      background-color: rgba(15, 23, 42, 0.8);
+      border-color: #64748b;
+    }
+
+    body.night-mode #experience {
+      background-color: #0f172a;
+    }
+
+    body.night-mode #hackathons {
+      background-color: #1e1b4b;
+      color: #f8fafc;
+    }
+
+    body.night-mode #hackathons h2 {
+      color: #ffffff;
+    }
+
+    body.night-mode #credentials {
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+
+    body.night-mode #credentials h2 {
+      color: #ffffff;
+    }
+
+    body.night-mode #finale-footer {
+      background-color: #090d16;
+    }
   </style>
 </head>
-<body class="font-sans-custom text-slate-900 crt-effect selection:bg-yellow-400 selection:text-black">
+<body class="crt-overlay min-h-screen flex flex-col">
 
-  <!-- MARIO CLOUD BACKGROUND LAYER (PARALLAX ENVIRONMENT) -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <!-- Retro Clouds -->
-    <div class="absolute top-[15%] left-[20%] animate-cloud-slow opacity-60">
-      <svg width="120" height="40" viewBox="0 0 120 40" fill="#fff">
-        <rect x="20" y="0" width="80" height="40" />
-        <rect x="0" y="10" width="120" height="30" />
-        <rect x="10" y="5" width="100" height="30" />
-      </svg>
-    </div>
-    <div class="absolute top-[40%] left-[80%] animate-cloud-fast opacity-40">
-      <svg width="80" height="30" viewBox="0 0 80 30" fill="#fff">
-        <rect x="10" y="0" width="60" height="30" />
-        <rect x="0" y="10" width="80" height="20" />
-      </svg>
-    </div>
-    <div class="absolute top-[70%] left-[10%] animate-cloud-slow opacity-50" style="animation-duration: 90s;">
-      <svg width="140" height="50" viewBox="0 0 140 50" fill="#fff">
-        <rect x="20" y="0" width="100" height="50" />
-        <rect x="0" y="15" width="140" height="35" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- PERSISTENT RETRO HUD / INVENTORY HEADER WITH BLUR EFFECT -->
-  <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md text-white p-4 border-b-4 border-black transition-all duration-300">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 relative">
-      
-      <!-- Top HUD Stats -->
-      <div class="flex flex-wrap items-center justify-center gap-6">
-        <div class="font-retro text-[10px] sm:text-xs tracking-wider text-center md:text-left">
-          <div class="text-red-500 font-bold">DEVELOPER</div>
-          <div class="text-white mt-1">NIKUNJ ARVIND JADHAV</div>
+  <!-- TOP HUD HEADER -->
+  <header class="bg-[#0f172a] text-white p-3 md:p-4 border-b-4 border-black sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <!-- Left HUD Stats -->
+      <div class="flex items-center gap-6 md:gap-12 font-retro text-[8px] md:text-[10px] tracking-wider">
+        <div>
+          <div class="text-red-500 mb-1">DEVELOPER</div>
+          <div>NIKUNJ ARVIND JADHAV</div>
         </div>
-        <div class="font-retro text-[10px] sm:text-xs tracking-wider text-center">
-          <div class="text-yellow-400 font-bold">WORLD</div>
-          <div class="text-white mt-1">DEVOPS STAGE 1-1</div>
+        <div>
+          <div class="text-yellow-400 mb-1">WORLD</div>
+          <div>DEVOPS 1-1</div>
         </div>
-        <div class="font-retro text-[10px] sm:text-xs tracking-wider text-center">
-          <div class="text-blue-400 font-bold">POWER-UPS COLLECTED</div>
-          <div class="text-white mt-1"><i class="fa-solid fa-coins text-yellow-400 animate-pulse"></i> x<span id="unlocked-coins-count">0</span>/8</div>
+        <div class="hidden sm:block">
+          <div class="text-blue-400 mb-1">POWER-UPS</div>
+          <div><i class="fa-solid fa-coins text-yellow-400"></i> x<span id="coin-count">0</span>/8</div>
         </div>
       </div>
 
-      <!-- Inventory/Social Items Grid connected via Warp Pipes -->
-      <div class="flex items-center gap-4">
-        <span class="font-retro text-[9px] text-slate-400 hidden lg:inline">WARP PIPES:</span>
+      <!-- Right Warp Pipes & Menu -->
+      <div class="flex items-center gap-3 relative">
+        <span class="hidden lg:inline font-retro text-[8px] text-slate-400">WARP PIPES:</span>
         <div class="flex gap-2">
-          <!-- LinkedIn Item Box -->
-          <a href="https://www.linkedin.com/in/nikunj-jadhav-001" target="_blank" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-blue-400 flex items-center justify-center hover:scale-105 transition-all text-blue-400 rounded group relative" title="LinkedIn Power-up">
-            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          <a href="https://linkedin.com/in/nikunj-jadhav-001" target="_blank" title="LinkedIn" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-blue-400 transition">
+            <i class="fa-brands fa-linkedin-in"></i>
           </a>
-          <!-- Linktree Item Box -->
-          <a href="https://linktr.ee/Nixk07" target="_blank" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-green-400 flex items-center justify-center hover:scale-105 transition-all text-green-400 rounded group relative" title="Linktree Portfolio">
-            <i class="fa-solid fa-tree text-lg"></i>
+          <a href="https://linktr.ee/Nixk07" target="_blank" title="Linktree" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-green-400 transition">
+            <i class="fa-solid fa-tree"></i>
           </a>
-          <!-- Mail Item Box -->
-          <a href="mailto:nikunjjadhav786@gmail.com" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-red-400 flex items-center justify-center hover:scale-105 transition-all text-red-400 rounded group relative" title="Send Mail Command">
-            <i class="fa-solid fa-envelope text-lg"></i>
+          <a href="mailto:nikunjjadhav786@gmail.com" title="Email" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-red-400 transition">
+            <i class="fa-solid fa-envelope"></i>
           </a>
+          <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Day / Night Theme" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-yellow-400 transition">
+            <i id="theme-icon" class="fa-solid fa-moon"></i>
+          </button>
+          <button id="sound-toggle" onclick="toggleSound()" title="Toggle 8-Bit Sound" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-white transition">
+            <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+          </button>
+          <button onclick="toggleMenu()" title="Stage Select" class="w-9 h-9 bg-neutral-900 hover:bg-neutral-800 border-2 border-slate-600 flex items-center justify-center text-white transition">
+            <i class="fa-solid fa-bars"></i>
+          </button>
         </div>
 
-        <!-- Sound control -->
-        <button id="btn-sound" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-yellow-400 rounded flex items-center justify-center text-white text-sm transition-colors" title="Toggle 8-Bit sound effects">
-          <i id="sound-icon" class="fa-solid fa-volume-high"></i>
-        </button>
-
-        <!-- HAMBURGER MENU BUTTON -->
-        <button id="btn-hamburger" onclick="toggleHamburger()" class="w-10 h-10 bg-neutral-900 border-2 border-slate-600 hover:border-yellow-400 rounded flex items-center justify-center text-white text-sm transition-colors" title="Menu Navigation">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-
-      <!-- RETRO HAMBURGER DROPDOWN OVERLAY -->
-      <div id="hamburger-dropdown" class="hidden absolute top-full right-4 mt-2 bg-black border-4 border-white text-white p-4 font-retro text-[10px] w-64 shadow-[8px_8px_0_#000] z-50">
-        <ul class="space-y-4">
-          <li>
-            <button onclick="scrollToSection('skills-world'); toggleHamburger();" class="w-full text-left hover:text-yellow-400 transition flex items-center gap-2">
-              <i class="fa-solid fa-cubes text-yellow-400"></i> WORLD 1-2: SKILLS
-            </button>
-          </li>
-          <li>
-            <button onclick="scrollToSection('experience-world'); toggleHamburger();" class="w-full text-left hover:text-green-400 transition flex items-center gap-2">
-              <i class="fa-solid fa-network-wired text-green-400"></i> WORLD 1-3: EXPERIENCE
-            </button>
-          </li>
-          <li>
-            <button onclick="scrollToSection('hackathon-world'); toggleHamburger();" class="w-full text-left hover:text-purple-400 transition flex items-center gap-2">
-              <i class="fa-solid fa-trophy text-purple-400"></i> WORLD 1-4: HACKATHONS
-            </button>
-          </li>
-          <li>
-            <button onclick="scrollToSection('volunteer-world'); toggleHamburger();" class="w-full text-left hover:text-green-400 transition flex items-center gap-2">
-              <i class="fa-solid fa-tree text-green-400"></i> BONUS: COMMUNITY
-            </button>
-          </li>
-          <li>
-            <button onclick="scrollToSection('education-certs-section'); toggleHamburger();" class="w-full text-left hover:text-blue-400 transition flex items-center gap-2">
-              <i class="fa-solid fa-graduation-cap text-blue-400"></i> WORLD 1-5: CREDENTIALS
-            </button>
-          </li>
-        </ul>
+        <!-- Dropdown Stage Menu -->
+        <div id="dropdown-menu" class="hidden absolute right-0 top-12 w-64 bg-black border-4 border-white shadow-[6px_6px_0_#000] p-4 font-retro text-[9px] space-y-3 z-50">
+          <a href="#skills" onclick="toggleMenu(); playSound('coin')" class="block hover:text-yellow-400 py-1"><i class="fa-solid fa-cubes text-yellow-400 mr-2"></i>WORLD 1-2: SKILLS</a>
+          <a href="#experience" onclick="toggleMenu(); playSound('coin')" class="block hover:text-green-400 py-1"><i class="fa-solid fa-sitemap text-green-400 mr-2"></i>WORLD 1-3: EXPERIENCE</a>
+          <a href="#community" onclick="toggleMenu(); playSound('coin')" class="block hover:text-orange-400 py-1"><i class="fa-solid fa-tree text-orange-400 mr-2"></i>BONUS: COMMUNITY</a>
+          <a href="#hackathons" onclick="toggleMenu(); playSound('coin')" class="block hover:text-purple-400 py-1"><i class="fa-solid fa-trophy text-purple-400 mr-2"></i>WORLD 1-4: HACKATHONS</a>
+          <a href="#credentials" onclick="toggleMenu(); playSound('coin')" class="block hover:text-blue-400 py-1"><i class="fa-solid fa-graduation-cap text-blue-400 mr-2"></i>WORLD 1-5: CREDENTIALS</a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- WORLD 1-1: HERO START AREA -->
-  <section class="relative min-h-[85vh] flex flex-col justify-between pt-16 z-10 px-4 overflow-hidden">
-    <div class="max-w-4xl mx-auto text-center flex-grow flex flex-col justify-center items-center">
-      
-      <!-- Artistic Pitch Banner -->
-      <div class="inline-block bg-yellow-400 border-4 border-black p-2 mb-6 transform -rotate-1 shadow-[4px_4px_0_#000] animate-bob">
-        <span class="font-retro text-[9px] sm:text-xs text-black tracking-widest"><i class="fa-solid fa-shield-halved"></i> NIKUNJ ARVIND JADHAV | ASSOCIATE DEVOPS ENGINEER</span>
+  <!-- HERO SECTION (WORLD 1-1) -->
+  <section id="hero-section" class="relative pt-10 pb-20 overflow-hidden border-b-4 border-black bg-[#5c94fc]">
+    <!-- Retro Clouds -->
+    <div class="cloud-1 absolute top-10 left-10 opacity-90 pointer-events-none">
+      <div class="w-24 h-8 bg-white rounded-full relative">
+        <div class="w-12 h-12 bg-white rounded-full absolute -top-5 left-4"></div>
+        <div class="w-10 h-10 bg-white rounded-full absolute -top-3 right-3"></div>
       </div>
-
-      <!-- Main Headline -->
-      <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none mb-4 relative z-20">
-        I DESIGN CLOUD CASTLES & <br>
-        <span class="text-white drop-shadow-[4px_4px_0_#000] font-retro text-xl sm:text-4xl block mt-4">WARP-PIPES FOR CODE.</span>
-      </h1>
-
-      <!-- Condensed Summary (Unwanted lines removed as requested) -->
-      <p class="max-w-2xl text-base sm:text-lg font-bold text-slate-800 leading-relaxed font-sans-custom mb-8 bg-white/50 backdrop-blur-sm p-4 rounded border-2 border-black relative z-20">
-        Associate DevOps Engineer with 3+ years of experience managing AWS cloud infrastructure, CI/CD workflows, container orchestration, and Solace event messaging operations.
-      </p>
-
-      <!-- Quick Action Navigation / Stage Selector -->
-      <div class="flex flex-wrap justify-center gap-4 max-w-3xl mb-12 relative z-20">
-        <button onclick="scrollToSection('skills-world')" class="nes-btn px-4 py-3 font-retro text-[9px] sm:text-[10px] bg-yellow-300 hover:bg-yellow-400 flex items-center gap-2">
-          <i class="fa-solid fa-cubes"></i> SKILLS
-        </button>
-        <button onclick="scrollToSection('experience-world')" class="nes-btn px-4 py-3 font-retro text-[9px] sm:text-[10px] bg-green-500 text-white hover:bg-green-600 flex items-center gap-2">
-          <i class="fa-solid fa-network-wired"></i> STAGES
-        </button>
-        <button onclick="scrollToSection('hackathon-world')" class="nes-btn px-4 py-3 font-retro text-[9px] sm:text-[10px] bg-purple-500 text-white hover:bg-purple-600 flex items-center gap-2">
-          <i class="fa-solid fa-trophy"></i> HACKATHONS
-        </button>
-        <button onclick="scrollToSection('volunteer-world')" class="nes-btn px-4 py-3 font-retro text-[9px] sm:text-[10px] bg-orange-500 text-white hover:bg-orange-600 flex items-center gap-2">
-          <i class="fa-solid fa-tree"></i> COMMUNITY
-        </button>
-        <button onclick="scrollToSection('education-certs-section')" class="nes-btn px-4 py-3 font-retro text-[9px] sm:text-[10px] bg-blue-500 text-white hover:bg-blue-600 flex items-center gap-2">
-          <i class="fa-solid fa-graduation-cap"></i> CREDENTIALS
-        </button>
+    </div>
+    <div class="cloud-2 absolute top-28 left-1/2 opacity-70 pointer-events-none">
+      <div class="w-32 h-10 bg-white rounded-full relative">
+        <div class="w-16 h-16 bg-white rounded-full absolute -top-7 left-6"></div>
       </div>
     </div>
 
-    <!-- Retro ground block design with Custom Shared Mario Image -->
-    <div class="w-full h-16 bg-[#C84C0C] border-t-4 border-black relative mt-auto z-20">
-      <div class="absolute inset-x-0 top-0 h-4 bg-[#FC9C5C]"></div>
-      
-      <!-- User's provided 16-bit Mario running across the screen -->
-      <div class="animate-mario-run flex items-end" style="position: absolute; bottom: 100%; z-index: 50; margin-bottom: -2px;">
-        <!-- Primary image source. Uses onerror to fall back to an SVG if not found in the live preview -->
-        <img src="image_804f88.png" id="mario-img" alt="16-Bit Mario Running" class="h-20 w-auto drop-shadow-xl" style="image-rendering: pixelated;" onerror="document.getElementById('mario-img').style.display='none'; document.getElementById('mario-fallback').style.display='block';">
-        
-        <!-- Fallback SVG Pixel Mario to guarantee it displays even if image_804f88.png isn't hosted in the previewer -->
-        <svg id="mario-fallback" style="display:none;" class="h-16 w-16 drop-shadow-xl" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="0" width="5" height="1" fill="#FF0000"/>
-          <rect x="3" y="1" width="9" height="1" fill="#FF0000"/>
-          <rect x="3" y="2" width="3" height="1" fill="#8B4513"/><rect x="6" y="2" width="2" height="1" fill="#FFA07A"/><rect x="8" y="2" width="1" height="1" fill="#000000"/><rect x="9" y="2" width="1" height="1" fill="#FFA07A"/>
-          <rect x="2" y="3" width="1" height="1" fill="#8B4513"/><rect x="3" y="3" width="1" height="1" fill="#FFA07A"/><rect x="4" y="3" width="1" height="1" fill="#8B4513"/><rect x="5" y="3" width="3" height="1" fill="#FFA07A"/><rect x="8" y="3" width="1" height="1" fill="#000000"/><rect x="9" y="3" width="3" height="1" fill="#FFA07A"/>
-          <rect x="2" y="4" width="1" height="1" fill="#8B4513"/><rect x="3" y="4" width="1" height="1" fill="#FFA07A"/><rect x="4" y="4" width="2" height="1" fill="#8B4513"/><rect x="6" y="4" width="3" height="1" fill="#FFA07A"/><rect x="9" y="4" width="1" height="1" fill="#000000"/><rect x="10" y="4" width="3" height="1" fill="#FFA07A"/>
-          <rect x="2" y="5" width="2" height="1" fill="#8B4513"/><rect x="4" y="5" width="4" height="1" fill="#FFA07A"/><rect x="8" y="5" width="4" height="1" fill="#000000"/>
-          <rect x="4" y="6" width="6" height="1" fill="#FFA07A"/>
-          <rect x="3" y="7" width="2" height="1" fill="#FF0000"/><rect x="5" y="7" width="1" height="1" fill="#0000FF"/><rect x="6" y="7" width="3" height="1" fill="#FF0000"/>
-          <rect x="2" y="8" width="3" height="1" fill="#FF0000"/><rect x="5" y="8" width="1" height="1" fill="#0000FF"/><rect x="6" y="8" width="2" height="1" fill="#FF0000"/><rect x="8" y="8" width="1" height="1" fill="#0000FF"/><rect x="9" y="8" width="3" height="1" fill="#FF0000"/>
-          <rect x="1" y="9" width="4" height="1" fill="#FF0000"/><rect x="5" y="9" width="4" height="1" fill="#0000FF"/><rect x="9" y="9" width="4" height="1" fill="#FF0000"/>
-          <rect x="0" y="10" width="2" height="1" fill="#FFA07A"/><rect x="2" y="10" width="1" height="1" fill="#FF0000"/><rect x="3" y="10" width="1" height="1" fill="#0000FF"/><rect x="4" y="10" width="1" height="1" fill="#FFFF00"/><rect x="5" y="10" width="2" height="1" fill="#0000FF"/><rect x="7" y="10" width="1" height="1" fill="#FFFF00"/><rect x="8" y="10" width="1" height="1" fill="#0000FF"/><rect x="9" y="10" width="1" height="1" fill="#FF0000"/><rect x="10" y="10" width="2" height="1" fill="#FFA07A"/>
-          <rect x="0" y="11" width="3" height="1" fill="#FFA07A"/><rect x="3" y="11" width="6" height="1" fill="#0000FF"/><rect x="9" y="11" width="3" height="1" fill="#FFA07A"/>
-          <rect x="0" y="12" width="2" height="1" fill="#FFA07A"/><rect x="2" y="12" width="8" height="1" fill="#0000FF"/><rect x="10" y="12" width="2" height="1" fill="#FFA07A"/>
-          <rect x="3" y="13" width="6" height="1" fill="#0000FF"/>
-          <rect x="2" y="14" width="3" height="1" fill="#8B4513"/><rect x="7" y="14" width="3" height="1" fill="#8B4513"/>
-          <rect x="1" y="15" width="4" height="1" fill="#8B4513"/><rect x="7" y="15" width="4" height="1" fill="#8B4513"/>
-        </svg>
+    <div class="max-w-5xl mx-auto px-4 relative z-10">
+      <!-- 1. Yellow Tabular Title Banner (Top) -->
+      <div class="flex justify-center mb-6">
+        <div class="bg-yellow-400 border-4 border-black px-5 md:px-8 py-3 shadow-[6px_6px_0_#000] text-center">
+          <span class="font-retro text-[8px] sm:text-[10px] md:text-[11px] text-black tracking-wide">
+            <i class="fa-solid fa-shield-halved mr-2"></i>NIKUNJ ARVIND JADHAV | DEVOPS ENGINEER
+          </span>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- WORLD 1-2: THE POWER-UPS (SKILLS BLOCK INTERACTIVE COMPONENT) -->
-  <section id="skills-world" class="py-24 bg-sky-200 border-y-4 border-black relative z-10 px-4">
-    <div class="max-w-6xl mx-auto">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-16">
-        <span class="font-retro text-[10px] text-blue-700 bg-white border-2 border-black px-3 py-1 inline-block mb-3">WORLD 1-2: TECHNICAL STRENGTHS</span>
-        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">THE POWER-UP BLOCKS</h2>
-        <p class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto mt-3">
-          Every great engineering lifecycle relies on robust toolchains. Click on the golden question blocks below to verify my technical inventory!
+      <!-- 2. Retro Arcade Headline -->
+      <div class="text-center mb-7">
+        <h1 class="hero-headline text-3xl sm:text-5xl md:text-6xl font-black text-[#0f172a] tracking-tight leading-tight uppercase">
+          I DESIGN CLOUD CASTLES &amp;
+        </h1>
+        <div class="font-retro text-lg sm:text-2xl md:text-4xl text-white drop-shadow-[4px_4px_0_#000] mt-2 tracking-wider">
+          WARP-PIPES FOR CODE.
+        </div>
+      </div>
+
+      <!-- 3. Translucent Summary Card -->
+      <div class="hero-summary-card max-w-3xl mx-auto bg-[#7eb2ff]/90 backdrop-blur-[2px] border-2 border-black rounded-md p-5 md:p-6 mb-8 text-center shadow-[4px_4px_0_rgba(0,0,0,0.25)]">
+        <p class="text-slate-900 font-bold text-sm md:text-base leading-relaxed mb-3">
+          DevOps and cloud operations professional with <span class="highlight-years bg-yellow-300 px-1.5 py-0.5 font-extrabold border border-black">3+ years</span> of experience across AWS &amp; Azure infrastructure, enterprise messaging platforms, production monitoring, CI/CD workflows, and disaster-recovery operations.
         </p>
+        <div class="hero-contact-info flex flex-wrap justify-center gap-4 text-xs font-extrabold text-slate-800">
+          <span><i class="fa-solid fa-location-dot text-red-600 mr-1"></i> Mumbai, India (Open to Relocate)</span>
+          <span><i class="fa-solid fa-phone text-green-700 mr-1"></i> +91 7977064992</span>
+          <span><i class="fa-solid fa-envelope text-blue-800 mr-1"></i> nikunjjadhav786@gmail.com</span>
+        </div>
       </div>
 
-      <!-- Skills Grid restored to 8 FULL BLOCKS -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-        
-        <!-- Skill 1: AWS -->
-        <div class="flex flex-col items-center">
-          <div id="block-aws" onclick="hitSkillBlock('block-aws', 'AWS Platforms: EC2, Lambda, S3, IAM, VPC, CloudWatch, Route53', 'aws', 'text-yellow-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">AWS</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-orange-500">
-            <i class="fa-brands fa-aws text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">CLOUD PLATFORMS</span>
-          </div>
+      <!-- 4. Tab Buttons Layout (4 on Top Row, CREDENTIALS Centered Below) -->
+      <div class="flex flex-col items-center gap-4">
+        <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+          <a href="#skills" onclick="playSound('jump')" class="nes-btn px-5 md:px-6 py-3 font-retro text-[9px] md:text-[10px] bg-yellow-400 text-black flex items-center gap-2">
+            <i class="fa-solid fa-cubes"></i> SKILLS
+          </a>
+          <a href="#experience" onclick="playSound('jump')" class="nes-btn px-5 md:px-6 py-3 font-retro text-[9px] md:text-[10px] bg-green-500 text-white flex items-center gap-2">
+            <i class="fa-solid fa-sitemap"></i> STAGES
+          </a>
+          <a href="#hackathons" onclick="playSound('jump')" class="nes-btn px-5 md:px-6 py-3 font-retro text-[9px] md:text-[10px] bg-purple-600 text-white flex items-center gap-2">
+            <i class="fa-solid fa-trophy"></i> HACKATHONS
+          </a>
+          <a href="#community" onclick="playSound('jump')" class="nes-btn px-5 md:px-6 py-3 font-retro text-[9px] md:text-[10px] bg-orange-500 text-white flex items-center gap-2">
+            <i class="fa-solid fa-tree"></i> COMMUNITY
+          </a>
         </div>
-
-        <!-- Skill 2: Kubernetes/Docker -->
-        <div class="flex flex-col items-center">
-          <div id="block-k8s" onclick="hitSkillBlock('block-k8s', 'Containers: Kubernetes (K8s), Docker, Helm', 'k8s', 'text-blue-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">K8S</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-blue-600">
-            <i class="fa-brands fa-docker text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">CONTAINERS</span>
-          </div>
+        <div>
+          <a href="#credentials" onclick="playSound('jump')" class="nes-btn px-6 md:px-7 py-3 font-retro text-[9px] md:text-[10px] bg-blue-600 text-white flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap"></i> CREDENTIALS
+          </a>
         </div>
+      </div>
+    </div>
 
-        <!-- Skill 3: CI/CD -->
-        <div class="flex flex-col items-center">
-          <div id="block-cicd" onclick="hitSkillBlock('block-cicd', 'CI/CD Automation: Jenkins, GitHub Actions, GitOps', 'cicd', 'text-red-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">CI/CD</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-red-600">
-            <i class="fa-brands fa-jenkins text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">CI / CD AUTOMATION</span>
-          </div>
+    <!-- Running Small 16-Bit Mario on Ground -->
+    <div class="hero-mario-runner z-20 pointer-events-none" id="hero-mario-container">
+      <!-- Rendered via SVG Pixel Grid JS -->
+    </div>
+  </section>
+
+  <!-- BRICK GROUND DIVIDER -->
+  <div class="w-full h-10 mario-ground"></div>
+
+  <!-- WORLD 1-2: TECHNICAL INVENTORY (8 POWER-UP BLOCKS) -->
+  <section id="skills" class="py-16 px-4 bg-[#8cc6ff] border-b-4 border-black relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-white border-2 border-black px-4 py-1 font-retro text-[9px] text-blue-800 mb-3 shadow-[3px_3px_0_#000]">
+          WORLD 1-2: POWER-UPS
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">TECHNICAL INVENTORY</h2>
+        <p class="text-slate-700 font-semibold mt-2 text-sm">Hit the <span class="font-bold text-orange-700">?</span> blocks to drop a Super Mushroom &amp; power-up Mario!</p>
+      </div>
+
+      <!-- 8 Skill Blocks Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-14" id="skills-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Mario Growth Arena -->
+      <div id="skill-arena-box" class="relative h-32 flex flex-col items-center justify-end border-b-4 border-black bg-sky-200/60 rounded-t-xl max-w-md mx-auto pt-6 overflow-hidden">
+        <div id="mushroom-slot" class="h-10 flex items-center justify-center"></div>
+        <div id="skill-mario-stage" class="transition-all duration-300 mb-0">
+          <!-- Small -> Big -> Fire Mario rendered here -->
         </div>
-
-        <!-- Skill 4: IaC -->
-        <div class="flex flex-col items-center">
-          <div id="block-iac" onclick="hitSkillBlock('block-iac', 'IaC & Architecture: Terraform, Excalidraw, Miro Board', 'iac', 'text-indigo-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">IAC</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-indigo-600">
-            <i class="fa-solid fa-code-branch text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">ARCHITECTURE (IaC)</span>
-          </div>
+        <div id="mario-status-badge" class="absolute top-2 right-3 bg-black text-yellow-400 font-retro text-[7px] px-2 py-1">
+          STATE: SMALL MARIO
         </div>
-
-        <!-- Skill 5: Solace -->
-        <div class="flex flex-col items-center">
-          <div id="block-solace" onclick="hitSkillBlock('block-solace', 'Messaging: Solace PubSub+, Event-Driven Architecture', 'solace', 'text-green-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">SOLACE</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-green-600">
-            <i class="fa-solid fa-network-wired text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">SOLACE MESSAGING</span>
-          </div>
-        </div>
-
-        <!-- Skill 6: Monitoring -->
-        <div class="flex flex-col items-center">
-          <div id="block-monitor" onclick="hitSkillBlock('block-monitor', 'Monitoring: Datadog, Prometheus, Grafana, ELK Stack', 'monitor', 'text-orange-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">MONITOR</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-orange-500">
-            <i class="fa-solid fa-chart-line text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">OBSERVABILITY</span>
-          </div>
-        </div>
-
-        <!-- Skill 7: Scripting -->
-        <div class="flex flex-col items-center">
-          <div id="block-script" onclick="hitSkillBlock('block-script', 'Scripting: Bash Scripting, Python, AWS CLI', 'script', 'text-slate-700')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">SCRIPT</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-slate-700">
-            <i class="fa-solid fa-terminal text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">BASH & PYTHON</span>
-          </div>
-        </div>
-
-        <!-- Skill 8: Systems -->
-        <div class="flex flex-col items-center">
-          <div id="block-sys" onclick="hitSkillBlock('block-sys', 'Systems & Networking: Linux Administration, TCP/IP, DNS', 'sys', 'text-purple-500')" class="w-20 h-20 md:w-24 md:h-24 bg-[#FC9C5C] border-4 border-black shadow-[4px_4px_0_#000] hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center cursor-pointer relative group">
-            <span class="font-retro text-2xl text-white">?</span>
-            <span class="absolute bottom-1 md:bottom-2 text-[6px] md:text-[8px] font-retro text-black">OS/NET</span>
-          </div>
-          <div class="mt-4 flex flex-col items-center text-purple-600">
-            <i class="fa-brands fa-linux text-5xl md:text-6xl"></i>
-            <span class="font-mono-custom text-xs md:text-sm font-bold text-slate-700 mt-2 text-center">LINUX & NETWORKING</span>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- WORLD 1-3: THE EXPERIENCE LOGS (QUEST CHRONICLES STAGES CLEARED) -->
-  <section id="experience-world" class="py-24 bg-gradient-to-b from-[#5c94fc] to-[#2040a0] text-white relative z-10 px-4">
+  <!-- WORLD 1-3: EXPERIENCE STAGES -->
+  <section id="experience" class="py-16 px-4 bg-[#3b66d4] text-white border-b-4 border-black">
     <div class="max-w-6xl mx-auto">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-16">
-        <span class="font-retro text-[10px] text-yellow-300 bg-black border-2 border-white px-3 py-1 inline-block mb-3">WORLD 1-3: QUEST CHRONICLES</span>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">STAGES CLEARED HISTORY</h2>
+      <div class="text-center mb-12">
+        <span class="inline-block bg-black border-2 border-white px-4 py-1 font-retro text-[9px] text-yellow-400 mb-3">
+          WORLD 1-3: CAREER QUESTS
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">EXPERIENCE STAGES</h2>
+        <p class="text-blue-100 font-medium mt-2 text-sm">Click any Stage box to inspect mission logs!</p>
       </div>
 
-      <!-- Experience Interfaces Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-8">
-        
-        <!-- Stage 1: Holani -->
-        <div class="flex flex-col items-center text-center">
-          <div onclick="slideIntoPipe('holani-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 1</span>
-            <div class="w-32 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
-              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">HOLANI</div>
-            </div>
-          </div>
-          <h4 class="text-md font-black mt-4">FDE (Contract)</h4>
-          <span class="text-[9px] text-yellow-300 font-retro mt-1 block">Jun 2026 -- Jul 2026</span>
-        </div>
-
-        <!-- Stage 2: Solace -->
-        <div class="flex flex-col items-center text-center">
-          <div onclick="slideIntoPipe('solace-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 2</span>
-            <div class="w-32 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
-              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">SOLACE</div>
-            </div>
-          </div>
-          <h4 class="text-md font-black mt-4">Solace Consultant</h4>
-          <span class="text-[9px] text-yellow-300 font-retro mt-1 block">Feb 2026 -- Apr 2026</span>
-        </div>
-
-        <!-- Stage 3: IESoftek -->
-        <div class="flex flex-col items-center text-center">
-          <div onclick="slideIntoPipe('iesoftek-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 3</span>
-            <div class="w-32 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
-              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">IESOFTEK</div>
-            </div>
-          </div>
-          <h4 class="text-md font-black mt-4 leading-tight">Solace Consultant /<br>DevOps Engineer</h4>
-          <span class="text-[9px] text-yellow-300 font-retro mt-1 block">Apr 2024 -- Feb 2026</span>
-        </div>
-
-        <!-- Stage 4: Sapphire -->
-        <div class="flex flex-col items-center text-center">
-          <div onclick="slideIntoPipe('sapphire-info')" class="group cursor-pointer flex flex-col items-center">
-            <span class="font-retro text-[10px] text-yellow-300 bg-black py-1 px-3 border-2 border-white mb-3 group-hover:scale-105 transition-transform">STAGE 4</span>
-            <div class="w-32 h-24 bg-zinc-800 border-4 border-black shadow-[4px_4px_0_#000] group-hover:bg-zinc-700 rounded transition-colors flex flex-col items-center justify-center p-2 relative">
-              <div class="w-24 h-8 bg-zinc-900 border-2 border-zinc-600 rounded flex items-center justify-center text-green-400 font-retro text-[8px]">SAPPHIRE</div>
-            </div>
-          </div>
-          <h4 class="text-md font-black mt-4">Cloud Associate</h4>
-          <span class="text-[9px] text-yellow-300 font-retro mt-1 block">Apr 2022 -- Sep 2023</span>
-        </div>
-
+      <!-- 4 Experience Stages Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="experience-grid">
+        <!-- Populated by JS -->
       </div>
     </div>
   </section>
 
-  <!-- BONUS STAGE: VOLUNTEER & COMMUNITY LEADERSHIP -->
-  <section id="volunteer-world" class="py-24 bg-black border-y-4 border-black relative z-10 px-4">
-    <div class="max-w-6xl mx-auto">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-16">
-        <span class="font-retro text-[10px] text-green-400 bg-zinc-900 border-2 border-green-500 px-3 py-1 inline-block mb-3">BONUS STAGE: COMMUNITY LEADERSHIP</span>
-        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white">VOLUNTEER INITIATIVES</h2>
+  <!-- BONUS UNDERGROUND: VOLUNTEER & COMMUNITY LEADERSHIP -->
+  <section id="community" class="py-16 px-4 bg-[#0a0a0a] text-white border-b-4 border-black">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-black border-2 border-green-500 px-4 py-1 font-retro text-[9px] text-green-400 mb-3">
+          UNDERGROUND: BONUS STAGE
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">COMMUNITY &amp; VOLUNTEER</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Aarey Forest -->
-        <div class="bg-zinc-900 border-4 border-slate-700 p-6 rounded relative hover:border-green-500 transition-colors shadow-[8px_8px_0_rgba(0,0,0,1)]">
-          <div class="absolute -top-6 left-6 text-3xl text-green-500 bg-black rounded-full p-2 border-2 border-green-500"><i class="fa-solid fa-tree"></i></div>
-          <h4 class="text-xl font-black mt-4 text-white">Creative Team Member</h4>
-          <span class="font-retro text-[8px] text-green-400 block mb-4 mt-2">@ Aarey Forest Volunteer | Mumbai, India</span>
-          <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside font-sans-custom">
-            <li>Designed target-oriented digital flyers and visual graphics to raise awareness for environmental campaigns.</li>
-            <li>Engaged directly with student community groups to educate youth cohorts on community initiatives and sustainability.</li>
+        <!-- Aarey Forest Volunteer -->
+        <div class="bg-[#16181d] border-4 border-slate-700 p-6 shadow-[6px_6px_0_#000] hover:border-green-500 transition">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-green-900/50 border-2 border-green-500 flex items-center justify-center text-green-400 text-xl shrink-0">
+              <i class="fa-solid fa-tree"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Aarey Forest Volunteer</h3>
+              <p class="font-retro text-[8px] text-green-400 mt-1">CREATIVE TEAM &amp; OUTREACH</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+            <li>Designed digital flyers and graphics for environmental awareness campaigns.</li>
+            <li>Engaged directly with student community groups on sustainability initiatives.</li>
           </ul>
         </div>
-        
-        <!-- BAM Book Group -->
-        <div class="bg-zinc-900 border-4 border-slate-700 p-6 rounded relative hover:border-blue-500 transition-colors shadow-[8px_8px_0_rgba(0,0,0,1)]">
-          <div class="absolute -top-6 left-6 text-3xl text-blue-500 bg-black rounded-full p-2 border-2 border-blue-500"><i class="fa-solid fa-book"></i></div>
-          <h4 class="text-xl font-black mt-4 text-white">Creative Core Member & Event Host</h4>
-          <span class="font-retro text-[8px] text-blue-400 block mb-4 mt-2">@ BAM Book Group (B3C) | Mumbai, India</span>
-          <ul class="text-slate-300 text-sm space-y-2 list-disc list-inside font-sans-custom">
-            <li>Designed digital flyers and promotional graphics to drive audience engagement for literary meetups.</li>
-            <li>Managed logistics, venue coordination, and hosting for offline community events and gatherings.</li>
+
+        <!-- BAM Book Group (B3C) -->
+        <div class="bg-[#16181d] border-4 border-slate-700 p-6 shadow-[6px_6px_0_#000] hover:border-blue-500 transition">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-blue-900/50 border-2 border-blue-500 flex items-center justify-center text-blue-400 text-xl shrink-0">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-white">BAM Book Group (B3C)</h3>
+              <p class="font-retro text-[8px] text-blue-400 mt-1">CREATIVE CORE &amp; EVENT HOST</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc pl-5">
+            <li>Created promotional graphics to drive engagement for literary meetups.</li>
+            <li>Coordinated venues, logistics, and hosting for offline community literary events.</li>
           </ul>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- WORLD 1-4: THE HACKATHONS (CASTLE CAPTURED / ANIMATED TROPHY ART) -->
-  <section id="hackathon-world" class="py-24 bg-slate-900 text-white border-y-4 border-black relative z-10 px-4">
+  <!-- WORLD 1-4: PROJECTS & HACKATHONS -->
+  <section id="hackathons" class="py-16 px-4 bg-[#f59e0b] text-slate-900 border-b-4 border-black">
     <div class="max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-black text-yellow-400 border-2 border-white px-4 py-1 font-retro text-[9px] mb-3">
+          WORLD 1-4: BOSS BATTLES &amp; TROPHIES
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">PROJECTS &amp; HACKATHONS</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Claude Impact Lab Mumbai (NEW) -->
+        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-purple-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TOP 6 • TEAM 12</span>
+              <i class="fa-solid fa-trophy text-2xl text-yellow-500"></i>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">
+              <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-purple-700 underline decoration-2 underline-offset-4 transition-colors">
+                Claude Impact Lab Mumbai <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+              </a>
+            </h3>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              Collaborated on an AI-powered civic-tech solution designed for MCGM budget transparency and public accountability.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-purple-700">
+            <span>CIVIC-TECH AI • CLAUDE</span>
+            <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 px-2 py-1 border border-black">LIVE DEMO</a>
+          </div>
+        </div>
+
+        <!-- Yoga Plus -->
+        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-blue-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">7TH RANK</span>
+              <i class="fa-solid fa-medal text-2xl text-blue-600"></i>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">
+              <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-blue-700 underline decoration-2 underline-offset-4 transition-colors">
+                Yoga Plus — IIT Bombay <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+              </a>
+            </h3>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              Developed AI-powered applications at IIT Bombay EdTech Hackathon using Flutter, Firebase, and TensorFlow Lite for real-time posture detection.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-blue-700">
+            <span>FLUTTER • TFLITE</span>
+            <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2 py-1 border border-black">DEVFOLIO</a>
+          </div>
+        </div>
+
+        <!-- Agrifarm -->
+        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="bg-green-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">3RD RANK</span>
+              <i class="fa-solid fa-award text-2xl text-green-600"></i>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">Agrifarm — Apscript</h3>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              Contributed to and deployed a digital agriculture marketplace tracking real-world agricultural metrics.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-slate-200 font-retro text-[8px] text-green-700">
+            AGRITECH • CLOUD MARKETPLACE
+          </div>
+        </div>
+      </div>
+
+      <!-- Debate Achievement Banner -->
+      <div class="mt-8 bg-slate-900 text-white border-4 border-black p-4 shadow-[6px_6px_0_#000] flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-microphone-lines text-yellow-400 text-xl"></i>
+          <span class="font-bold text-sm">State-Level CII Debate Representative</span>
+        </div>
+        <span class="font-retro text-[8px] text-slate-300">LANGUAGES: ENGLISH • HINDI • MARATHI • GUJARATI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD 1-5: CREDENTIALS (CERTIFICATIONS & EDUCATION) -->
+  <section id="credentials" class="py-16 px-4 bg-slate-100 text-slate-900 border-b-4 border-black">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-blue-600 text-white border-2 border-black px-4 py-1 font-retro text-[9px] mb-3 shadow-[3px_3px_0_#000]">
+          WORLD 1-5: BADGES &amp; SCROLLS
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">CREDENTIALS</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Certifications -->
+        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000]">
+          <h3 class="font-retro text-xs text-blue-700 mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-certificate text-yellow-500"></i> CERTIFICATIONS
+          </h3>
+          <ul class="space-y-3 text-sm font-bold text-slate-800">
+            <li class="flex items-center gap-3 p-2.5 bg-slate-50 border-2 border-slate-200">
+              <i class="fa-brands fa-microsoft text-blue-600 text-lg"></i>
+              Microsoft Certified: Azure Fundamentals (AZ-900)
+            </li>
+            <li class="flex items-center gap-3 p-2.5 bg-slate-50 border-2 border-slate-200">
+              <i class="fa-solid fa-network-wired text-green-600 text-lg"></i>
+              Solace Certified Developer Practitioner
+            </li>
+            <li class="flex items-center gap-3 p-2.5 bg-slate-50 border-2 border-slate-200">
+              <i class="fa-solid fa-bolt text-purple-600 text-lg"></i>
+              Event-Driven Architecture (EDA) Practitioner
+            </li>
+            <li class="flex items-center gap-3 p-2.5 bg-slate-50 border-2 border-slate-200">
+              <i class="fa-brands fa-aws text-orange-500 text-lg"></i>
+              AWS Compute, Storage, and Serverless Badges
+            </li>
+          </ul>
+        </div>
+
+        <!-- Education -->
+        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000]">
+          <h3 class="font-retro text-xs text-green-700 mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-green-600"></i> EDUCATION
+          </h3>
+          <div class="space-y-5">
+            <div class="p-4 bg-slate-50 border-2 border-slate-200">
+              <div class="flex justify-between items-start flex-wrap gap-2">
+                <h4 class="font-extrabold text-base text-slate-900">BSc in Information Technology</h4>
+                <span class="bg-black text-yellow-400 font-retro text-[8px] px-2 py-1">2019 - 2021</span>
+              </div>
+              <p class="text-slate-600 text-sm font-semibold mt-1">Mumbai University</p>
+              <p class="text-green-700 font-extrabold text-sm mt-1">CGPA: 7.83</p>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-2 border-slate-200">
+              <div class="flex justify-between items-start flex-wrap gap-2">
+                <h4 class="font-extrabold text-base text-slate-900">Diploma in Computer Science</h4>
+                <span class="bg-black text-yellow-400 font-retro text-[8px] px-2 py-1">2016 - 2019</span>
+              </div>
+              <p class="text-slate-600 text-sm font-semibold mt-1">MSBTE</p>
+              <p class="text-green-700 font-extrabold text-sm mt-1">Score: 73%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAND FINALE CASTLE & FLAGPOLE -->
+  <footer id="finale-footer" class="bg-[#7cc4ff] pt-12 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-6">
+        <button id="finish-btn" onclick="triggerCastleFinale()" class="nes-btn bg-green-500 hover:bg-green-400 text-white font-retro text-xs px-8 py-4 cursor-pointer">
+          <i class="fa-solid fa-flag-checkered mr-2"></i> COMPLETE STAGE &amp; ENTER CASTLE
+        </button>
+        <p id="victory-banner" class="hidden font-retro text-xs md:text-sm text-black bg-yellow-400 border-4 border-black inline-block px-6 py-3 mt-4 shadow-[4px_4px_0_#000]">
+          COURSE CLEAR! THANKS FOR VISITING NIKUNJ'S PORTFOLIO!
+        </p>
+      </div>
+
+      <!-- Castle & Flagpole Scene -->
+      <div class="relative h-72 w-full max-w-3xl mx-auto flex items-end justify-between px-6 md:px-16">
         
-        <!-- Left Side: Castle Graphic with ANIME OF CUP -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-80 h-80 bg-neutral-800 border-4 border-black flex flex-col justify-end items-center p-4 shadow-[8px_8px_0_#000]">
+        <!-- Flagpole -->
+        <div class="relative h-64 flex flex-col items-center">
+          <!-- Green Ball Top -->
+          <div class="w-6 h-6 rounded-full bg-green-600 border-4 border-black z-10"></div>
+          <!-- Pole -->
+          <div class="w-3 h-full bg-green-500 border-x-4 border-black relative">
+            <!-- Flag (Starts at bottom, moves UP then settles) -->
+            <div id="finale-flag" class="absolute left-2 bottom-2 w-14 h-10 bg-white border-4 border-black flex items-center justify-center transition-all duration-1000">
+              <i class="fa-solid fa-star text-yellow-500 text-sm"></i>
+            </div>
+          </div>
+          <!-- Base Block -->
+          <div class="w-10 h-10 bg-[#c84c0c] border-4 border-black"></div>
+        </div>
+
+        <!-- Finale Mario Sprite -->
+        <div id="finale-mario" class="absolute bottom-0 left-12 md:left-24 z-20 transition-all duration-1000">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- 16-Bit Brick Castle -->
+        <div class="relative flex flex-col items-center">
+          <!-- Castle Victory Flag (Rises at very end) -->
+          <div id="castle-roof-flag" class="w-10 h-8 bg-red-600 border-4 border-black mb-0 opacity-0 transition-all duration-700 translate-y-6 flex items-center justify-center">
+            <span class="font-retro text-[6px] text-white">NJ</span>
+          </div>
+          <!-- Upper Tower -->
+          <div class="w-28 h-16 bg-[#a83800] border-x-4 border-t-4 border-black flex justify-around pt-1">
+            <div class="w-4 h-6 bg-black"></div>
+            <div class="w-4 h-6 bg-black"></div>
+          </div>
+          <!-- Main Castle Body -->
+          <div class="w-48 h-32 bg-[#a83800] border-4 border-black relative flex flex-col items-center justify-end">
             <!-- Battlements -->
-            <div class="absolute top-0 w-full flex justify-around">
-              <div class="w-12 h-16 bg-neutral-700 border-4 border-black border-t-0"></div>
-              <div class="w-12 h-16 bg-neutral-700 border-4 border-black border-t-0"></div>
-              <div class="w-12 h-16 bg-neutral-700 border-4 border-black border-t-0"></div>
+            <div class="absolute -top-4 left-0 w-full flex justify-between px-1">
+              <div class="w-6 h-4 bg-[#a83800] border-t-4 border-x-4 border-black"></div>
+              <div class="w-6 h-4 bg-[#a83800] border-t-4 border-x-4 border-black"></div>
+              <div class="w-6 h-4 bg-[#a83800] border-t-4 border-x-4 border-black"></div>
+              <div class="w-6 h-4 bg-[#a83800] border-t-4 border-x-4 border-black"></div>
             </div>
-            
-            <!-- INTERACTIVE ANIME CHROME TROPHY CUP -->
-            <div class="absolute top-20 flex flex-col items-center justify-center animate-cup">
-              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-400 fill-yellow-400 drop-shadow-[0_4px_0_rgba(0,0,0,1)]">
-                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                <path d="M4 22h16" />
-                <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34" />
-                <path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" />
-              </svg>
-              <span class="font-retro text-[7px] text-white mt-2 tracking-widest bg-black px-1 rounded border border-zinc-600">WINNER</span>
-            </div>
-
-            <!-- Gate -->
-            <div class="w-24 h-24 bg-black border-4 border-b-0 border-neutral-600 rounded-t-full flex items-center justify-center relative">
-              <span class="font-retro text-[8px] text-yellow-400 absolute top-4">VICTORY</span>
-              <div class="w-2 h-6 bg-yellow-500 absolute -left-4 top-1/2 rounded animate-pulse"></div>
-              <div class="w-2 h-6 bg-yellow-500 absolute -right-4 top-1/2 rounded animate-pulse"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Side: Hackathon details -->
-        <div class="lg:col-span-7 space-y-6">
-          <span class="font-retro text-[9px] bg-purple-600 border-2 border-white text-white py-1 px-3 inline-block">STAGE 1-4: COMPETITIVE MILESTONES</span>
-          <h3 class="text-3xl sm:text-5xl font-black text-white leading-none">CASTLES CAPTURED</h3>
-          
-          <div class="space-y-4 font-sans-custom">
-            <!-- Project 1: Yoga Plus -->
-            <div class="bg-neutral-800 border-3 border-black p-4 rounded shadow-[4px_4px_0_#000]">
-              <div class="flex justify-between items-center flex-wrap gap-2">
-                <h4 class="font-bold text-yellow-400 text-sm font-retro">YOGA PLUS PLATFORM</h4>
-                <span class="bg-purple-900 border border-purple-400 text-xs px-2 py-0.5 rounded text-purple-200">7th Rank (IIT Bombay EdTech)</span>
-              </div>
-              <p class="text-sm text-slate-300 mt-2">
-                Developed AI-powered applications using Flutter, Firebase, and TensorFlow Lite for real-time posture detection.
-              </p>
-            </div>
-
-            <!-- Project 2: Agrifarm -->
-            <div class="bg-neutral-800 border-3 border-black p-4 rounded shadow-[4px_4px_0_#000]">
-              <div class="flex justify-between items-center flex-wrap gap-2">
-                <h4 class="font-bold text-yellow-400 text-sm font-retro">AGRIFARM</h4>
-                <span class="bg-purple-900 border border-purple-400 text-xs px-2 py-0.5 rounded text-purple-200">3rd Rank (Apscript Hackathon)</span>
-              </div>
-              <p class="text-sm text-slate-300 mt-2">
-                Deployed a digital agriculture marketplace tracking real-world metrics.
-              </p>
-            </div>
+            <!-- Castle Arch Door -->
+            <div class="w-16 h-20 bg-black rounded-t-full border-t-4 border-x-4 border-black"></div>
           </div>
         </div>
 
       </div>
     </div>
-  </section>
 
-  <!-- SUMMARY AREA: EDUCATION & CERTIFICATIONS INVENTORY -->
-  <section id="education-certs-section" class="py-24 bg-amber-100 border-b-4 border-black relative z-10 px-4">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
-      
-      <!-- Education Log -->
-      <div class="space-y-6">
-        <span class="font-retro text-[9px] bg-black text-white py-1 px-3 inline-block border-2 border-black">ACADEMIC METRICS</span>
-        <h3 class="text-2xl sm:text-4xl font-black text-slate-900">EDUCATION UPGRADES</h3>
-        
-        <div class="space-y-6 text-slate-800 font-sans-custom">
-          <div class="border-l-4 border-blue-600 pl-4 relative">
-            <div class="absolute -left-[10px] top-1 w-4 h-4 rounded-full bg-blue-600 border-2 border-white"></div>
-            <h4 class="font-bold text-slate-900 text-base">Bachelor of Science in Information Technology (BSc IT)</h4>
-            <span class="text-sm font-semibold text-slate-600">University of Mumbai | CGPA: 7.83 | 2019 -- 2021</span>
-          </div>
-
-          <div class="border-l-4 border-yellow-600 pl-4 relative">
-            <div class="absolute -left-[10px] top-1 w-4 h-4 rounded-full bg-yellow-600 border-2 border-white"></div>
-            <h4 class="font-bold text-slate-900 text-base">Diploma in Computer Science</h4>
-            <span class="text-sm font-semibold text-slate-600">MSBTE | Score: 73\% | 2016 -- 2019</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Certifications Inventory -->
-      <div class="space-y-6">
-        <span class="font-retro text-[9px] bg-black text-white py-1 px-3 inline-block border-2 border-black">POWER BADGES SECURED</span>
-        <h3 class="text-2xl sm:text-4xl font-black text-slate-900">CERTIFICATE BAG</h3>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-800 font-sans-custom">
-          <div class="bg-white border-3 border-black p-3 rounded shadow-[2px_2px_0_#000] flex items-center gap-3">
-            <div class="text-blue-500 text-xl"><i class="fa-solid fa-cloud"></i></div>
-            <div>
-              <h5 class="font-bold text-sm">AWS Credentials</h5>
-              <span class="text-[10px] text-slate-500 font-semibold">Compute, Storage \& Serverless</span>
-            </div>
-          </div>
-          <div class="bg-white border-3 border-black p-3 rounded shadow-[2px_2px_0_#000] flex items-center gap-3">
-            <div class="text-blue-500 text-xl"><i class="fa-solid fa-server"></i></div>
-            <div>
-              <h5 class="font-bold text-sm">Azure Fundamentals</h5>
-              <span class="text-[10px] text-slate-500 font-semibold">AZ-900 Microsoft Certified</span>
-            </div>
-          </div>
-          <div class="bg-white border-3 border-black p-3 rounded shadow-[2px_2px_0_#000] flex items-center gap-3">
-            <div class="text-yellow-600 text-xl"><i class="fa-solid fa-network-wired"></i></div>
-            <div>
-              <h5 class="font-bold text-sm">Solace Certified Dev</h5>
-              <span class="text-[10px] text-slate-500 font-semibold">Developer Practitioner</span>
-            </div>
-          </div>
-          <div class="bg-white border-3 border-black p-3 rounded shadow-[2px_2px_0_#000] flex items-center gap-3">
-            <div class="text-red-500 text-xl"><i class="fa-solid fa-bolt"></i></div>
-            <div>
-              <h5 class="font-bold text-sm">EDA Practitioner</h5>
-              <span class="text-[10px] text-slate-500 font-semibold">Event-Driven Architecture</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- INTERACTIVE OVERLAY MODALS (RETRO DIALOGUE BOX) -->
-  <div id="retro-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white border-4 border-black shadow-[8px_8px_0_#000] rounded-md overflow-hidden flex flex-col">
-      <div class="bg-black text-white p-3 flex justify-between items-center">
-        <span class="font-retro text-[9px] text-yellow-300" id="modal-world-tag">STAGE LOG SECRETS</span>
-        <button onclick="closeModal()" class="text-white hover:text-red-500 font-retro text-xs">&times; CLOSE</button>
-      </div>
-      <div class="p-6 bg-slate-50 flex-grow max-h-[70vh] overflow-y-auto">
-        <div class="text-center mb-6">
-          <div id="modal-icon-container" class="w-12 h-12 mx-auto flex items-center justify-center text-3xl mb-2 text-green-500 animate-bounce">
-            <i class="fa-solid fa-terminal"></i>
-          </div>
-          <h3 id="modal-title" class="font-retro text-xs text-slate-900 leading-normal">STAGE LOADED</h3>
-          <span id="modal-subtitle" class="text-xs text-slate-500 font-bold mt-1 block">Execution tracking logs</span>
-        </div>
-        <div id="modal-body" class="text-sm text-slate-700 leading-relaxed space-y-4 border-t-2 border-dashed border-slate-300 pt-4 font-sans-custom">
-          <!-- Populated via JS Database -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast-container" class="fixed bottom-4 left-4 z-40 space-y-2 pointer-events-none"></div>
-
-  <!-- WARP PIPE SCROLL TO TOP WIDGET -->
-  <button id="btn-scroll-top" onclick="scrollToTop()" class="hidden fixed bottom-6 right-6 z-40 nes-btn bg-green-500 border-4 border-black hover:bg-green-600 p-2 rounded flex flex-col items-center justify-center animate-bob transition-all duration-300 shadow-xl" style="width: 60px; height: 60px;">
-    <i class="fa-solid fa-arrow-up text-white text-xl drop-shadow-md"></i>
-  </button>
-
-  <footer class="bg-black text-slate-400 text-center py-8 text-xs font-retro border-t-4 border-black relative z-10">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col justify-center items-center gap-2">
-      <div>AWS WORLD PLATFORMS &copy; 2026</div>
+    <!-- Ground -->
+    <div class="w-full h-14 mario-ground flex items-center justify-center">
+      <span class="font-retro text-[8px] text-white bg-black/80 px-4 py-1.5">
+        © 2026 NIKUNJ ARVIND JADHAV • BUILT IN 16-BIT STYLE
+      </span>
     </div>
   </footer>
 
-  <!-- INTERACTIVITY SCRIPT -->
+  <!-- EXPERIENCE DETAILS MODAL -->
+  <div id="exp-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-black shadow-[10px_10px_0_#000] max-w-xl w-full p-6 md:p-8 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 bg-red-600 text-white border-2 border-black font-retro text-xs flex items-center justify-center hover:bg-red-500">
+        X
+      </button>
+      <div class="mb-4">
+        <span id="modal-stage" class="bg-yellow-400 border-2 border-black font-retro text-[8px] px-2.5 py-1 text-black">STAGE 1</span>
+        <h3 id="modal-role" class="text-2xl font-black text-slate-900 mt-3">Role Title</h3>
+        <p id="modal-company" class="text-blue-700 font-bold text-sm">Company | Dates | Location</p>
+      </div>
+      <ul id="modal-bullets" class="space-y-2.5 text-slate-700 text-sm leading-relaxed list-disc pl-5 border-t-2 border-slate-200 pt-4">
+        <!-- Populated by JS -->
+      </ul>
+    </div>
+  </div>
+
   <script>
-    // --- 8-BIT AUDIO SYNTH ---
-    class SynthManager {
-      constructor() {
-        this.ctx = null;
-        this.muted = false;
+    // ==========================================
+    // 1. 8-BIT WEB AUDIO SYNTHESIZER
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      init() {
-        if (!this.ctx) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-      }
-      playJump() {
-        if (this.muted) return; this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.connect(gain); gain.connect(this.ctx.destination);
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(130, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(550, this.ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
-        osc.start(); osc.stop(this.ctx.currentTime + 0.12);
-      }
-      playCoin() {
-        if (this.muted) return; this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.connect(gain); gain.connect(this.ctx.destination);
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(987.77, this.ctx.currentTime); 
-        osc.frequency.setValueAtTime(1318.51, this.ctx.currentTime + 0.08); 
-        gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.22);
-        osc.start(); osc.stop(this.ctx.currentTime + 0.22);
-      }
-      playPowerup() {
-        if (this.muted) return; this.init();
-        const now = this.ctx.currentTime;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-red-500';
+      if (soundEnabled) playSound('coin');
+    }
+
+    function toggleTheme() {
+      const isNight = document.body.classList.toggle('night-mode');
+      const icon = document.getElementById('theme-icon');
+      icon.className = isNight ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-yellow-400';
+      playSound('coin');
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'coin') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(987.77, now); // B5
+        osc.frequency.setValueAtTime(1318.51, now + 0.08); // E6
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else if (type === 'jump') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(580, now + 0.18);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'powerup') {
         const notes = [330, 392, 659, 523, 587, 784];
-        notes.forEach((freq, index) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.connect(gain); gain.connect(this.ctx.destination);
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
           osc.type = 'square';
-          osc.frequency.setValueAtTime(freq, now + index * 0.08);
-          gain.gain.setValueAtTime(0.06, now + index * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.005, now + (index + 1) * 0.08);
-          osc.start(now + index * 0.08);
-          osc.stop(now + (index + 1) * 0.08);
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.07, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.08);
+        });
+      } else if (type === 'victory') {
+        // Classic Level Clear Fanfare
+        const melody = [
+          { f: 392.00, t: 0.00, d: 0.12 }, // G4
+          { f: 523.25, t: 0.13, d: 0.12 }, // C5
+          { f: 659.25, t: 0.26, d: 0.12 }, // E5
+          { f: 783.99, t: 0.39, d: 0.12 }, // G5
+          { f: 659.25, t: 0.52, d: 0.12 }, // E5
+          { f: 783.99, t: 0.65, d: 0.35 }  // G5
+        ];
+        melody.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.09, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d);
         });
       }
     }
-    const synth = new SynthManager();
 
-    const btnSound = document.getElementById('btn-sound');
-    const soundIcon = document.getElementById('sound-icon');
-    btnSound.addEventListener('click', () => {
-      synth.muted = !synth.muted;
-      synth.init();
-      if (synth.muted) {
-        soundIcon.className = 'fa-solid fa-volume-xmark text-red-500';
-      } else {
-        soundIcon.className = 'fa-solid fa-volume-high text-white';
-        synth.playCoin();
+    // ==========================================
+    // 2. PURE 16-BIT SVG SPRITE GENERATOR
+    // ==========================================
+    function getMarioSVG(variant = 'small', scale = 3) {
+      // 12x16 Pixel Matrix
+      // R = Red/White Hat & Shirt, B = Blue/Red Overalls, S = Skin, H = Hair/Shoes, Y = Buttons
+      const palette = variant === 'fire' 
+        ? { R: '#ffffff', B: '#e52521', S: '#fbd000', H: '#6b4226', Y: '#fac000' }
+        : { R: '#e52521', B: '#049cd8', S: '#fbd000', H: '#6b4226', Y: '#fac000' };
+
+      const grid = [
+        "...RRRRR....",
+        "..RRRRRRRRR.",
+        "..HHHSSHS...",
+        ".HSHSSSHSSS.",
+        ".HSHHSSSHSSS",
+        ".HHSSSSHHHH.",
+        "...SSSSSSS..",
+        "..RRBRRR....",
+        ".RRRBRRRBR..",
+        "RRRRBBBBBRRR",
+        "SSRYBBBBYRSS",
+        "SSSBBBBBBSSS",
+        "SSBBBBBBBBSS",
+        "..BBB..BBB..",
+        ".HHH....HHH.",
+        "HHHH....HHHH"
+      ];
+
+      const h = grid.length;
+      const w = grid[0].length;
+      let rects = '';
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const ch = grid[y][x];
+          if (ch !== '.' && palette[ch]) {
+            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${palette[ch]}" />`;
+          }
+        }
       }
-    });
-
-    // --- GAME WORLD DATA STORE ---
-    const experienceDb = {
-      holani: {
-        title: "FDE (CONTRACT)",
-        subtitle: "Holani | June 2026 -- July 2026",
-        icon: "fa-robot",
-        body: `
-          <ul class="list-disc list-inside space-y-2">
-            <li>Building a scalable AI ecosystem from scratch.</li>
-            <li>Integrating robust cloud infrastructure to support advanced AI models and data pipelines.</li>
-          </ul>
-        `
-      },
-      solace: {
-        title: "SOLACE CONSULTANT",
-        subtitle: "Solace, Mumbai | Feb 2026 -- April 2026",
-        icon: "fa-network-wired",
-        body: `
-          <ul class="list-disc list-inside space-y-2">
-            <li>Managed enterprise-level platform monitoring and highly available infrastructure operations.</li>
-            <li>Engineered automated daily operational routines using Bash scripting, Docker, and modern CI/CD tools.</li>
-            <li>Implemented comprehensive monitoring systems to systematically improve platform reliability.</li>
-            <li>Collaborated with engineering teams to integrate resilient deployment patterns.</li>
-          </ul>
-        `
-      },
-      iesoftek: {
-        title: "SOLACE CONSULTANT / DEVOPS",
-        subtitle: "IESoftek, Mumbai | April 2024 -- Feb 2026",
-        icon: "fa-server",
-        body: `
-          <ul class="list-disc list-inside space-y-2">
-            <li>Managed Solace appliances physically, configured daily monitoring, and oversaw monthly patching activities across environments.</li>
-            <li>Configured and maintained Production (PR) and Disaster Recovery (DR) appliances physically, managing 24/7 infrastructure availability across shift rotations.</li>
-            <li>Served as Solace Consultant handling day-to-day operations, including monitoring Datadog dashboards, corresponding with clients via email, and conducting appliance health checks.</li>
-            <li>Designed automated monitoring routines with Datadog and shell scripts, reducing manual workloads by 40%.</li>
-          </ul>
-        `
-      },
-      sapphire: {
-        title: "CLOUD ASSOCIATE",
-        subtitle: "SapphireInfoTech Ventures, Mumbai | April 2022 -- Sept 2023",
-        icon: "fa-cloud",
-        body: `
-          <ul class="list-disc list-inside space-y-2">
-            <li>Managed multi-cloud hosting configurations and infrastructure migrations on AWS and Azure.</li>
-            <li>Provisioned AWS serverless environments and designed secure VPCs, subnets, and firewall rules.</li>
-            <li>Formulated disaster recovery policies and optimized development-to-production turnaround times by 35%.</li>
-            <li>Directed active operational support for Linux environments, focusing on server tuning and system security.</li>
-          </ul>
-        `
-      }
-    };
-
-    let clickedSkills = new Set();
-    const totalCoinsHud = document.getElementById('unlocked-coins-count');
-
-    function hitSkillBlock(elementId, skillText, iconClass, textStyle) {
-      const block = document.getElementById(elementId);
-      if (!block) return;
-
-      block.classList.add('bounce-hit');
-      setTimeout(() => block.classList.remove('bounce-hit'), 200);
-
-      block.classList.remove('bg-[#FC9C5C]');
-      block.classList.add('bg-[#8C4C00]');
-      block.querySelector('span').innerText = '✓';
-
-      if (!clickedSkills.has(elementId)) {
-        clickedSkills.add(elementId);
-        synth.playCoin();
-        totalCoinsHud.innerText = clickedSkills.size;
-        triggerToast(`POWER-UP: ${skillText}`, 'fa-cube', 'text-yellow-400');
-      } else {
-        synth.playJump();
-      }
+      return `<svg width="${w * scale}" height="${h * scale}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" class="hero-mario-sprite">${rects}</svg>`;
     }
 
-    const modal = document.getElementById('retro-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalSubtitle = document.getElementById('modal-subtitle');
-    const modalBody = document.getElementById('modal-body');
-    const modalIcon = document.getElementById('modal-icon-container');
+    function getMushroomSVG() {
+      const palette = { R: '#e52521', W: '#ffffff', S: '#fbd000', K: '#000000' };
+      const grid = [
+        "...KKKKKK...",
+        "..KRRRRRRK..",
+        ".KRRWWWRRRK.",
+        "KRRWWWWWRRRK",
+        "KWRRWWWRRWWK",
+        "KWWRRRRRRWWK",
+        "KKKKKKKKKKKK",
+        "..KSSSSSSK..",
+        "..KSSKSSKK..",
+        "...KKKKKK..."
+      ];
+      let rects = '';
+      for (let y = 0; y < grid.length; y++) {
+        for (let x = 0; x < grid[0].length; x++) {
+          const ch = grid[y][x];
+          if (ch !== '.' && palette[ch]) {
+            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${palette[ch]}" />`;
+          }
+        }
+      }
+      return `<svg width="36" height="30" viewBox="0 0 12 10" shape-rendering="crispEdges">${rects}</svg>`;
+    }
 
-    function slideIntoPipe(pipeKey) {
-      const info = experienceDb[pipeKey];
-      if (!info) return;
+    // ==========================================
+    // 3. RESUME DATA (UPDATED FROM PDF_2)
+    // ==========================================
+    const skillsData = [
+      { id: 'aws', code: 'AWS', title: 'AWS SERVICES', icon: 'fa-brands fa-aws text-orange-600', details: 'EC2, S3, Lambda, IAM, VPC, CloudWatch, Route 53, Auto Scaling, ELB' },
+      { id: 'azure', code: 'AZURE', title: 'AZURE CLOUD', icon: 'fa-brands fa-microsoft text-blue-600', details: 'Azure CLI, Resource Groups, VMs, VM Sizing/Lifecycle, Managed Disks, NSG' },
+      { id: 'cicd', code: 'K8S/CI', title: 'CONTAINERS & CI/CD', icon: 'fa-brands fa-docker text-sky-600', details: 'Docker, Kubernetes, Helm, Jenkins, GitHub Actions, GitOps' },
+      { id: 'solace', code: 'SOLACE', title: 'MESSAGING & APM', icon: 'fa-solid fa-diagram-project text-green-600', details: 'Solace PubSub+, Datadog, Prometheus, Grafana, CloudWatch, ELK Stack' },
+      { id: 'script', code: 'SCRIPT', title: 'SCRIPTING & OS', icon: 'fa-solid fa-terminal text-slate-800', details: 'Bash, Python Fundamentals, AWS CLI, Azure CLI, Linux, TCP/IP, DNS' },
+      { id: 'iac', code: 'TERRAFORM', title: 'INFRA AS CODE', icon: 'fa-solid fa-code-branch text-purple-600', details: 'Terraform Fundamentals, Formatting, Validation, Planning, State Inspection' },
+      { id: 'sre', code: 'SRE/OPS', title: 'SRE & OPERATIONS', icon: 'fa-solid fa-heart-pulse text-red-600', details: 'Incident Management, HA, Telemetry, Observability, RCA, Prod/DR Ops' },
+      { id: 'arch', code: 'MULTI', title: 'CLOUD PLATFORMS', icon: 'fa-solid fa-cloud text-indigo-600', details: 'AWS, Microsoft Azure, GCP Multi-Cloud Hosting & Migrations' }
+    ];
 
-      synth.playPowerup();
-      modalTitle.innerText = info.title;
-      modalSubtitle.innerText = info.subtitle;
-      modalBody.innerHTML = info.body;
-      modalIcon.innerHTML = `<i class="fa-solid ${info.icon}"></i>`;
-      modal.classList.remove('hidden');
+    const experienceData = [
+      {
+        stage: 'STAGE 1',
+        company: 'HOLANI',
+        role: 'FDE (Contract)',
+        dates: 'Jun 2026 - Aug 2026',
+        location: 'Mumbai, India',
+        bullets: [
+          'Contributed to building a scalable AI ecosystem and supporting cloud infrastructure for AI models and data pipelines.'
+        ]
+      },
+      {
+        stage: 'STAGE 2',
+        company: 'UTRECHT IT',
+        role: 'Solace Consultant',
+        dates: 'Feb 2026 - May 2026',
+        location: 'Mumbai, India',
+        bullets: [
+          'Supported enterprise platform monitoring and high-availability infrastructure operations at Utrecht IT Consulting Private Limited.',
+          'Automated recurring operational routines using Bash scripting, Docker, and CI/CD tooling.',
+          'Applied monitoring, telemetry, and observability practices to improve platform reliability; supported incident troubleshooting and RCA.'
+        ]
+      },
+      {
+        stage: 'STAGE 3',
+        company: 'IESOFT TECH',
+        role: 'DevOps / Solace',
+        dates: 'Apr 2024 - Jan 2026',
+        location: 'Mumbai, India',
+        bullets: [
+          'Managed physical Solace appliances, daily monitoring, monthly patching, and Production/Disaster Recovery operations across shifts.',
+          'Maintained 24/7 infrastructure availability; performed appliance health checks and operational troubleshooting.',
+          'Monitored Datadog dashboards and communicated platform status and incidents to clients.',
+          'Built Datadog and shell-script monitoring routines that reduced manual workload by 40%; supported incident management and RCA.'
+        ]
+      },
+      {
+        stage: 'STAGE 4',
+        company: 'SAPPHIRE',
+        role: 'Cloud Trainee',
+        dates: 'Apr 2022 - Aug 2023',
+        location: 'Mumbai, India',
+        bullets: [
+          'Managed multi-cloud hosting configurations and infrastructure migrations across AWS and Azure at SapphireInfoTech.',
+          'Provisioned AWS serverless environments and designed secure VPCs, subnets, and firewall rules.',
+          'Developed disaster-recovery policies and improved development-to-production turnaround time by 35%.',
+          'Supported Linux operations, server tuning, and system security.'
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 4. INTERACTIVE RENDERING & STATE LOGIC
+    // ==========================================
+    let hitBlocks = new Set();
+    let marioGrowthStage = 0; // 0 = Small, 1 = Big (Red/Blue), 2+ = Fire (White/Red, same size)
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = skillsData.map((skill, idx) => `
+        <div class="flex flex-col items-center text-center">
+          <div id="block-${idx}" onclick="hitSkillBlock(${idx})" class="q-block w-24 h-24 flex flex-col items-center justify-center mb-3 select-none">
+            <span id="block-symbol-${idx}" class="font-retro text-xl text-white drop-shadow-[2px_2px_0_#000]">?</span>
+            <span class="font-retro text-[7px] text-black mt-2">${skill.code}</span>
+          </div>
+          <i class="${skill.icon} text-2xl mb-1.5"></i>
+          <div class="skill-title-text font-retro text-[8px] text-slate-900 mb-1">${skill.title}</div>
+          <p class="text-[11px] font-semibold text-slate-700 leading-snug max-w-[180px]">${skill.details}</p>
+        </div>
+      `).join('');
+    }
+
+    function hitSkillBlock(idx) {
+      const block = document.getElementById(`block-${idx}`);
+      const symbol = document.getElementById(`block-symbol-${idx}`);
+      
+      block.classList.remove('hit');
+      void block.offsetWidth; // trigger reflow
+      block.classList.add('hit');
+
+      if (!hitBlocks.has(idx)) {
+        hitBlocks.add(idx);
+        block.classList.add('used');
+        symbol.innerHTML = '<i class="fa-solid fa-check text-green-400"></i>';
+        document.getElementById('coin-count').innerText = hitBlocks.size;
+      }
+
+      playSound('powerup');
+      dropMushroomAndGrow();
+    }
+
+    function dropMushroomAndGrow() {
+      const slot = document.getElementById('mushroom-slot');
+      slot.innerHTML = `<div class="animate-mushroom">${getMushroomSVG()}</div>`;
+
+      setTimeout(() => {
+        marioGrowthStage++;
+        const stageEl = document.getElementById('skill-mario-stage');
+        const badgeEl = document.getElementById('mario-status-badge');
+
+        stageEl.classList.remove('mario-flash');
+        void stageEl.offsetWidth;
+        stageEl.classList.add('mario-flash');
+
+        if (marioGrowthStage === 1) {
+          // Grow from Small (scale 2.5) to Big (scale 4)
+          stageEl.innerHTML = getMarioSVG('big', 4);
+          badgeEl.innerText = 'STATE: SUPER MARIO (BIG)';
+        } else {
+          // Keep same Big size (scale 4), change suit to Fire Mario
+          stageEl.innerHTML = getMarioSVG('fire', 4);
+          badgeEl.innerText = 'STATE: FIRE MARIO (MAX)';
+        }
+        slot.innerHTML = '';
+      }, 750);
+    }
+
+    function renderExperience() {
+      const grid = document.getElementById('experience-grid');
+      grid.innerHTML = experienceData.map((exp, idx) => `
+        <div class="flex flex-col items-center text-center">
+          <div class="bg-black border-2 border-white px-3 py-1 font-retro text-[8px] text-yellow-400 mb-3">
+            ${exp.stage}
+          </div>
+          
+          <!-- Interactive Stage Box -->
+          <div onclick="openExperienceStage(${idx})" class="relative w-full h-36 bg-[#1e1e24] border-4 border-black shadow-[6px_6px_0_#000] hover:border-yellow-400 cursor-pointer flex flex-col items-center justify-center p-4 overflow-hidden group transition">
+            <div class="border-2 border-slate-600 group-hover:border-green-400 px-4 py-2 bg-black/60">
+              <span class="font-retro text-[9px] text-green-400">${exp.company}</span>
+            </div>
+            <span class="font-retro text-[7px] text-slate-400 group-hover:text-yellow-300 mt-3 transition-colors">CLICK TO INSPECT</span>
+          </div>
+
+          <h3 class="font-extrabold text-lg text-white mt-3">${exp.role}</h3>
+          <p class="font-retro text-[8px] text-yellow-300 mt-1">${exp.dates}</p>
+        </div>
+      `).join('');
+    }
+
+    function openExperienceStage(idx) {
+      playSound('coin');
+      const exp = experienceData[idx];
+      document.getElementById('modal-stage').innerText = exp.stage;
+      document.getElementById('modal-role').innerText = exp.role;
+      document.getElementById('modal-company').innerText = `${exp.company} | ${exp.dates} | ${exp.location}`;
+      document.getElementById('modal-bullets').innerHTML = exp.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('exp-modal').classList.remove('hidden');
     }
 
     function closeModal() {
-      modal.classList.add('hidden');
+      document.getElementById('exp-modal').classList.add('hidden');
     }
 
-    function scrollToSection(id) {
-      synth.playJump();
-      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    function toggleMenu() {
+      document.getElementById('dropdown-menu').classList.toggle('hidden');
     }
 
-    const toastContainer = document.getElementById('toast-container');
-    function triggerToast(msg, icon, textColor) {
-      const toast = document.createElement('div');
-      toast.className = `nes-border-sm p-3 bg-black text-white font-retro text-[9px] flex items-center gap-3 transition-all transform translate-y-4 opacity-0 duration-300 shadow-md max-w-sm`;
-      toast.innerHTML = `<i class="fa-solid ${icon} ${textColor} text-sm animate-pulse"></i> <span>${msg}</span>`;
-      toastContainer.appendChild(toast);
-      
-      setTimeout(() => toast.classList.remove('translate-y-4', 'opacity-0'), 50);
+    // ==========================================
+    // 5. GRAND FINALE CASTLE SEQUENCE
+    // ==========================================
+    let finaleTriggered = false;
+    function triggerCastleFinale() {
+      if (finaleTriggered) return;
+      finaleTriggered = true;
+
+      const mario = document.getElementById('finale-mario');
+      const flag = document.getElementById('finale-flag');
+      const castleFlag = document.getElementById('castle-roof-flag');
+      const banner = document.getElementById('victory-banner');
+
+      playSound('jump');
+
+      // Step 1: Mario & Flag go UP the flagpole
+      mario.style.transform = 'translateY(-190px)';
+      flag.style.bottom = '195px';
+
+      // Step 2: Mario slides DOWN the pole
       setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 5000);
+        mario.style.transform = 'translateY(0px)';
+      }, 1100);
+
+      // Step 3: Mario walks right into the Castle door & Victory Song plays
+      setTimeout(() => {
+        playSound('victory');
+        mario.style.transition = 'all 1.2s linear';
+        mario.style.left = 'calc(100% - 140px)';
+      }, 2100);
+
+      // Step 4: Mario enters castle (fades in door) & Castle Roof Flag rises
+      setTimeout(() => {
+        mario.style.opacity = '0';
+        castleFlag.style.opacity = '1';
+        castleFlag.style.transform = 'translateY(0px)';
+        banner.classList.remove('hidden');
+      }, 3300);
     }
 
-    const scrollTopBtn = document.getElementById('btn-scroll-top');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 350) {
-        scrollTopBtn.classList.remove('hidden');
-        scrollTopBtn.classList.add('flex');
-      } else {
-        scrollTopBtn.classList.add('hidden');
-        scrollTopBtn.classList.remove('flex');
-      }
-    });
+    // ==========================================
+    // 6. INITIALIZE ON LOAD
+    // ==========================================
+    window.onload = function() {
+      // Hero Small Running Mario
+      document.getElementById('hero-mario-container').innerHTML = getMarioSVG('small', 2.5);
+      // Skills Arena Initial Small Mario
+      document.getElementById('skill-mario-stage').innerHTML = getMarioSVG('small', 2.5);
+      // Finale Initial Mario
+      document.getElementById('finale-mario').innerHTML = getMarioSVG('big', 3.5);
 
-    function scrollToTop() {
-      synth.playJump();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const hamburgerDropdown = document.getElementById('hamburger-dropdown');
-    function toggleHamburger() {
-      synth.playCoin();
-      if (hamburgerDropdown) {
-        hamburgerDropdown.classList.toggle('hidden');
-      }
-    }
+      renderSkills();
+      renderExperience();
+    };
   </script>
 </body>
 </html>
