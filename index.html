@@ -150,6 +150,32 @@
       transform: translateY(0px);
     }
 
+    /* Smooth Left-to-Right Conveyor Belt Marquee */
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 30s linear infinite;
+    }
+
+    .marquee-track-slow {
+      animation-duration: 36s;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     /* Day / Night Theme Transitions & Night Mode Overrides */
     body, section, footer, .hero-summary-card, .hero-headline {
       transition: background-color 0.4s ease, color 0.4s ease;
@@ -421,19 +447,21 @@
   </section>
 
   <!-- WORLD 1-3: EXPERIENCE STAGES -->
-  <section id="experience" class="py-16 px-4 bg-[#3b66d4] text-white border-b-4 border-black">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
+  <section id="experience" class="py-16 bg-[#3b66d4] text-white border-b-4 border-black overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
         <span class="inline-block bg-black border-2 border-white px-4 py-1 font-retro text-[9px] text-yellow-400 mb-3">
           WORLD 1-3: CAREER QUESTS
         </span>
         <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">EXPERIENCE STAGES</h2>
-        <p class="text-blue-100 font-medium mt-2 text-sm">Click any Stage box to inspect mission logs!</p>
+        <p class="text-blue-100 font-medium mt-2 text-sm">Hover to pause the conveyor belt • Click any Stage box to inspect mission logs!</p>
       </div>
+    </div>
 
-      <!-- 4 Experience Stages Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="experience-grid">
-        <!-- Populated by JS -->
+    <!-- Continuous Left-to-Right Experience Conveyor Belt -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track" id="experience-marquee-track">
+        <!-- Populated by JS with duplicated items for seamless looping -->
       </div>
     </div>
   </section>
@@ -487,78 +515,195 @@
   </section>
 
   <!-- WORLD 1-4: PROJECTS & HACKATHONS -->
-  <section id="hackathons" class="py-16 px-4 bg-[#f59e0b] text-slate-900 border-b-4 border-black">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
+  <section id="hackathons" class="py-16 bg-[#f59e0b] text-slate-900 border-b-4 border-black overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
         <span class="inline-block bg-black text-yellow-400 border-2 border-white px-4 py-1 font-retro text-[9px] mb-3">
           WORLD 1-4: BOSS BATTLES &amp; TROPHIES
         </span>
         <h2 class="text-3xl md:text-4xl font-black tracking-tight uppercase">PROJECTS &amp; HACKATHONS</h2>
+        <p class="text-slate-900 font-bold mt-2 text-sm">Hover over any card to pause &amp; explore live demos!</p>
       </div>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Claude Impact Lab Mumbai (NEW) -->
-        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-start mb-3">
-              <span class="bg-purple-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TOP 6 • TEAM 12</span>
-              <i class="fa-solid fa-trophy text-2xl text-yellow-500"></i>
+    <!-- Continuous Left-to-Right Projects Conveyor Belt -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track marquee-track-slow" id="projects-marquee-track">
+        <!-- Set 1 -->
+        <div class="flex gap-6 pr-6">
+          <!-- Paisa Wapas -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-emerald-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TRACK 2 • FINTECH</span>
+                <i class="fa-solid fa-coins text-2xl text-emerald-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://paisa-wapas.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-emerald-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Paisa Wapas <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                An AI-powered fintech solution for gig workers &amp; local merchants featuring <strong>BakiPay</strong> (QR udhaari tracking), <strong>AajKiKamai</strong> (fee-free early wage access), and <strong>JOD + Raksha</strong> (multi-app ITR filing &amp; accident coverage).
+              </p>
             </div>
-            <h3 class="text-xl font-black text-slate-900 mb-2">
-              <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-purple-700 underline decoration-2 underline-offset-4 transition-colors">
-                Claude Impact Lab Mumbai <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
-              </a>
-            </h3>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              Collaborated on an AI-powered civic-tech solution designed for MCGM budget transparency and public accountability.
-            </p>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-emerald-700">
+              <span>FINTECH AI • TRACK 2</span>
+              <a href="https://paisa-wapas.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-2 py-1 border border-black">LIVE DEMO</a>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-purple-700">
-            <span>CIVIC-TECH AI • CLAUDE</span>
-            <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 px-2 py-1 border border-black">LIVE DEMO</a>
+
+          <!-- Claude Impact Lab Mumbai -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-purple-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TOP 6 • TEAM 12</span>
+                <i class="fa-solid fa-trophy text-2xl text-yellow-500"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-purple-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Claude Impact Lab Mumbai <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Collaborated on an AI-powered civic-tech solution designed for MCGM budget transparency and public accountability.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-purple-700">
+              <span>CIVIC-TECH AI • CLAUDE</span>
+              <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 px-2 py-1 border border-black">LIVE DEMO</a>
+            </div>
+          </div>
+
+          <!-- Yoga Plus -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-blue-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">7TH RANK</span>
+                <i class="fa-solid fa-medal text-2xl text-blue-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-blue-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Yoga Plus — IIT Bombay <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Developed AI-powered applications at IIT Bombay EdTech Hackathon using Flutter, Firebase, and TensorFlow Lite for real-time posture detection.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-blue-700">
+              <span>FLUTTER • TFLITE</span>
+              <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2 py-1 border border-black">DEVFOLIO</a>
+            </div>
+          </div>
+
+          <!-- Agrifarm -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-green-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">3RD RANK</span>
+                <i class="fa-solid fa-award text-2xl text-green-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">Agrifarm — Apscript</h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Contributed to and deployed a digital agriculture marketplace tracking real-world agricultural metrics.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 font-retro text-[8px] text-green-700">
+              AGRITECH • CLOUD MARKETPLACE
+            </div>
           </div>
         </div>
 
-        <!-- Yoga Plus -->
-        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-start mb-3">
-              <span class="bg-blue-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">7TH RANK</span>
-              <i class="fa-solid fa-medal text-2xl text-blue-600"></i>
+        <!-- Set 2 (Duplicate for seamless infinite loop) -->
+        <div class="flex gap-6 pr-6" aria-hidden="true">
+          <!-- Paisa Wapas -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-emerald-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TRACK 2 • FINTECH</span>
+                <i class="fa-solid fa-coins text-2xl text-emerald-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://paisa-wapas.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-emerald-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Paisa Wapas <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                An AI-powered fintech solution for gig workers &amp; local merchants featuring <strong>BakiPay</strong> (QR udhaari tracking), <strong>AajKiKamai</strong> (fee-free early wage access), and <strong>JOD + Raksha</strong> (multi-app ITR filing &amp; accident coverage).
+              </p>
             </div>
-            <h3 class="text-xl font-black text-slate-900 mb-2">
-              <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-blue-700 underline decoration-2 underline-offset-4 transition-colors">
-                Yoga Plus — IIT Bombay <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
-              </a>
-            </h3>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              Developed AI-powered applications at IIT Bombay EdTech Hackathon using Flutter, Firebase, and TensorFlow Lite for real-time posture detection.
-            </p>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-emerald-700">
+              <span>FINTECH AI • TRACK 2</span>
+              <a href="https://paisa-wapas.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-2 py-1 border border-black">LIVE DEMO</a>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-blue-700">
-            <span>FLUTTER • TFLITE</span>
-            <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2 py-1 border border-black">DEVFOLIO</a>
-          </div>
-        </div>
 
-        <!-- Agrifarm -->
-        <div class="bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-start mb-3">
-              <span class="bg-green-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">3RD RANK</span>
-              <i class="fa-solid fa-award text-2xl text-green-600"></i>
+          <!-- Claude Impact Lab Mumbai -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-purple-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">TOP 6 • TEAM 12</span>
+                <i class="fa-solid fa-trophy text-2xl text-yellow-500"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-purple-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Claude Impact Lab Mumbai <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Collaborated on an AI-powered civic-tech solution designed for MCGM budget transparency and public accountability.
+              </p>
             </div>
-            <h3 class="text-xl font-black text-slate-900 mb-2">Agrifarm — Apscript</h3>
-            <p class="text-slate-700 text-sm leading-relaxed">
-              Contributed to and deployed a digital agriculture marketplace tracking real-world agricultural metrics.
-            </p>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-purple-700">
+              <span>CIVIC-TECH AI • CLAUDE</span>
+              <a href="https://civicops-mumbai-demo.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 px-2 py-1 border border-black">LIVE DEMO</a>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t-2 border-slate-200 font-retro text-[8px] text-green-700">
-            AGRITECH • CLOUD MARKETPLACE
+
+          <!-- Yoga Plus -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-blue-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">7TH RANK</span>
+                <i class="fa-solid fa-medal text-2xl text-blue-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">
+                <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-blue-700 underline decoration-2 underline-offset-4 transition-colors">
+                  Yoga Plus — IIT Bombay <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+                </a>
+              </h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Developed AI-powered applications at IIT Bombay EdTech Hackathon using Flutter, Firebase, and TensorFlow Lite for real-time posture detection.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 flex items-center justify-between font-retro text-[8px] text-blue-700">
+              <span>FLUTTER • TFLITE</span>
+              <a href="https://devfolio.co/projects/yoga-plus-fe53" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="bg-blue-100 hover:bg-blue-200 text-blue-900 px-2 py-1 border border-black">DEVFOLIO</a>
+            </div>
+          </div>
+
+          <!-- Agrifarm -->
+          <div class="w-[310px] sm:w-[340px] shrink-0 bg-white border-4 border-black p-6 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="bg-green-600 text-white font-retro text-[8px] px-2.5 py-1 border-2 border-black">3RD RANK</span>
+                <i class="fa-solid fa-award text-2xl text-green-600"></i>
+              </div>
+              <h3 class="text-xl font-black text-slate-900 mb-2">Agrifarm — Apscript</h3>
+              <p class="text-slate-700 text-sm leading-relaxed">
+                Contributed to and deployed a digital agriculture marketplace tracking real-world agricultural metrics.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-slate-200 font-retro text-[8px] text-green-700">
+              AGRITECH • CLOUD MARKETPLACE
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
+    <div class="max-w-6xl mx-auto px-4">
       <!-- Debate Achievement Banner -->
       <div class="mt-8 bg-slate-900 text-white border-4 border-black p-4 shadow-[6px_6px_0_#000] flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -1021,9 +1166,9 @@
     }
 
     function renderExperience() {
-      const grid = document.getElementById('experience-grid');
-      grid.innerHTML = experienceData.map((exp, idx) => `
-        <div class="flex flex-col items-center text-center">
+      const track = document.getElementById('experience-marquee-track');
+      const cardsHTML = experienceData.map((exp, idx) => `
+        <div class="w-[260px] sm:w-[290px] shrink-0 flex flex-col items-center text-center">
           <div class="bg-black border-2 border-white px-3 py-1 font-retro text-[8px] text-yellow-400 mb-3">
             ${exp.stage}
           </div>
@@ -1040,6 +1185,12 @@
           <p class="font-retro text-[8px] text-yellow-300 mt-1">${exp.dates}</p>
         </div>
       `).join('');
+
+      // Render two identical sets side-by-side for a seamless left-to-right loop
+      track.innerHTML = `
+        <div class="flex gap-8 pr-8">${cardsHTML}</div>
+        <div class="flex gap-8 pr-8" aria-hidden="true">${cardsHTML}</div>
+      `;
     }
 
     function openExperienceStage(idx) {
