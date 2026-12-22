@@ -375,7 +375,7 @@
       <!-- 3. Translucent Summary Card -->
       <div class="hero-summary-card max-w-3xl mx-auto bg-[#7eb2ff]/90 backdrop-blur-[2px] border-2 border-black rounded-md p-5 md:p-6 mb-8 text-center shadow-[4px_4px_0_rgba(0,0,0,0.25)]">
         <p class="text-slate-900 font-bold text-sm md:text-base leading-relaxed mb-3">
-          DevOps and cloud operations professional with <span class="highlight-years bg-yellow-300 px-1.5 py-0.5 font-extrabold border border-black">3+ years</span> of experience across AWS &amp; Azure infrastructure, enterprise messaging platforms, production monitoring, CI/CD workflows, and disaster-recovery operations.
+          DevOps &amp; Cloud Infrastructure professional with <span class="highlight-years bg-yellow-300 px-1.5 py-0.5 font-extrabold border border-black">3+ years</span> of experience in AWS, Azure, Linux, CI/CD, Solace PubSub+, L2 application support, SLA management, and disaster recovery. Currently consulting as a <strong>Product &amp; Growth Lead</strong> with hands-on open-source CI/CD contributions and <strong>Claude Code</strong> AI-assisted workflow automation.
         </p>
         <div class="hero-contact-info flex flex-wrap justify-center gap-4 text-xs font-extrabold text-slate-800">
           <span><i class="fa-solid fa-location-dot text-red-600 mr-1"></i> Mumbai, India (Open to Relocate)</span>
@@ -704,8 +704,27 @@
     </div>
 
     <div class="max-w-6xl mx-auto px-4">
+      <!-- Open-Source Contribution Banner -->
+      <div class="mt-8 bg-white border-4 border-black p-5 shadow-[6px_6px_0_#000]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-black text-green-400 font-retro text-[8px] px-2.5 py-1 border-2 border-black">MERGED PR #1</span>
+            <h3 class="text-lg font-black text-slate-900">
+              <a href="https://github.com/aspathak2705/AgentOS" target="_blank" rel="noopener noreferrer" onclick="playSound('coin')" class="hover:text-green-700 underline decoration-2 underline-offset-4 transition-colors">
+                AgentOS — Open Source DevOps Contributor <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+              </a>
+            </h3>
+          </div>
+          <span class="font-retro text-[8px] text-slate-600">DEC 2026</span>
+        </div>
+        <ul class="text-slate-700 text-sm leading-relaxed list-disc pl-5 space-y-1">
+          <li>Improved GitHub Actions CI workflow reliability and security through pip caching, concurrency control, job timeouts, and least-privilege permissions.</li>
+          <li>Validated changes locally using Actionlint, Ruff, Mypy, 117 unit tests, and Python package build checks; pull request merged on Dec 18, 2026.</li>
+        </ul>
+      </div>
+
       <!-- Debate Achievement Banner -->
-      <div class="mt-8 bg-slate-900 text-white border-4 border-black p-4 shadow-[6px_6px_0_#000] flex flex-wrap items-center justify-between gap-4">
+      <div class="mt-6 bg-slate-900 text-white border-4 border-black p-4 shadow-[6px_6px_0_#000] flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-microphone-lines text-yellow-400 text-xl"></i>
           <span class="font-bold text-sm">State-Level CII Debate Representative</span>
@@ -1038,63 +1057,80 @@
     // 3. RESUME DATA (UPDATED FROM PDF_2)
     // ==========================================
     const skillsData = [
-      { id: 'aws', code: 'AWS', title: 'AWS SERVICES', icon: 'fa-brands fa-aws text-orange-600', details: 'EC2, S3, Lambda, IAM, VPC, CloudWatch, Route 53, Auto Scaling, ELB' },
-      { id: 'azure', code: 'AZURE', title: 'AZURE CLOUD', icon: 'fa-brands fa-microsoft text-blue-600', details: 'Azure CLI, Resource Groups, VMs, VM Sizing/Lifecycle, Managed Disks, NSG' },
-      { id: 'cicd', code: 'K8S/CI', title: 'CONTAINERS & CI/CD', icon: 'fa-brands fa-docker text-sky-600', details: 'Docker, Kubernetes, Helm, Jenkins, GitHub Actions, GitOps' },
-      { id: 'solace', code: 'SOLACE', title: 'MESSAGING & APM', icon: 'fa-solid fa-diagram-project text-green-600', details: 'Solace PubSub+, Datadog, Prometheus, Grafana, CloudWatch, ELK Stack' },
-      { id: 'script', code: 'SCRIPT', title: 'SCRIPTING & OS', icon: 'fa-solid fa-terminal text-slate-800', details: 'Bash, Python Fundamentals, AWS CLI, Azure CLI, Linux, TCP/IP, DNS' },
+      { id: 'aws', code: 'AWS', title: 'AWS & AZURE CLOUD', icon: 'fa-brands fa-aws text-orange-600', details: 'AWS (EC2, S3, Lambda, IAM, VPC, CloudWatch, Route 53, ELB), Azure VMs, GCP, TCP/IP, DNS' },
+      { id: 'cicd', code: 'K8S/CI', title: 'DEVOPS & CI/CD', icon: 'fa-brands fa-docker text-sky-600', details: 'Git, YAML, GitHub Actions, Jenkins, GitOps, Build & Deployment Automation, Docker, Kubernetes, Helm' },
+      { id: 'solace', code: 'SOLACE', title: 'MESSAGING & APM', icon: 'fa-solid fa-diagram-project text-green-600', details: 'Solace PubSub+, Message Brokers, EDA, Datadog, Prometheus, Grafana, ELK Stack' },
+      { id: 'script', code: 'SCRIPT', title: 'LINUX & AUTOMATION', icon: 'fa-solid fa-terminal text-slate-800', details: 'Linux Admin, Bash, Shell Scripting, Python, AWS CLI, Azure CLI, Claude Code' },
       { id: 'iac', code: 'TERRAFORM', title: 'INFRA AS CODE', icon: 'fa-solid fa-code-branch text-purple-600', details: 'Terraform Fundamentals, Formatting, Validation, Planning, State Inspection' },
-      { id: 'sre', code: 'SRE/OPS', title: 'SRE & OPERATIONS', icon: 'fa-solid fa-heart-pulse text-red-600', details: 'Incident Management, HA, Telemetry, Observability, RCA, Prod/DR Ops' },
-      { id: 'arch', code: 'MULTI', title: 'CLOUD PLATFORMS', icon: 'fa-solid fa-cloud text-indigo-600', details: 'AWS, Microsoft Azure, GCP Multi-Cloud Hosting & Migrations' }
+      { id: 'sre', code: 'SRE/OPS', title: 'PROD SUPPORT & SRE', icon: 'fa-solid fa-heart-pulse text-red-600', details: 'L2 Application Support, Incident Resolution, SLA Management, Escalation Matrix, RCA, HA, DR, ServiceNow' },
+      { id: 'growth', code: 'GROWTH', title: 'PRODUCT & GROWTH', icon: 'fa-solid fa-chart-line text-emerald-600', details: 'Client Acquisition, Customer Engagement, Product Strategy, Business Development, GTM Planning' },
+      { id: 'arch', code: 'MULTI', title: 'CLOUD PLATFORMS', icon: 'fa-solid fa-cloud text-indigo-600', details: 'AWS, Microsoft Azure, GCP Multi-Cloud Provisioning, Migrations & Networking' }
     ];
 
     const experienceData = [
       {
         stage: 'STAGE 1',
+        company: 'USCALE',
+        role: 'Product & Growth Lead',
+        dates: 'Aug 2026 - Present',
+        location: 'Consulting',
+        bullets: [
+          'Managing customer-facing operations, client acquisition, relationship management, and business development initiatives.',
+          'Understanding customer requirements and aligning product capabilities with business needs.',
+          'Supporting product strategy, feature prioritization, market research, and go-to-market initiatives.'
+        ]
+      },
+      {
+        stage: 'STAGE 2',
         company: 'HOLANI',
         role: 'FDE (Contract)',
         dates: 'Jun 2026 - Aug 2026',
         location: 'Mumbai, India',
         bullets: [
-          'Contributed to building a scalable AI ecosystem and supporting cloud infrastructure for AI models and data pipelines.'
+          'Managed customer-facing technical support, addressed customer queries, and gathered technical and business requirements.',
+          'Leveraged Claude Code for AI-assisted development, workflow automation, and technical solution implementation.',
+          'Supported the development of AI-powered solutions aligned with customer requirements.'
         ]
       },
       {
-        stage: 'STAGE 2',
+        stage: 'STAGE 3',
         company: 'UTRECHT IT',
         role: 'Solace Consultant',
         dates: 'Feb 2026 - May 2026',
         location: 'Mumbai, India',
         bullets: [
-          'Supported enterprise platform monitoring and high-availability infrastructure operations at Utrecht IT Consulting Private Limited.',
-          'Automated recurring operational routines using Bash scripting, Docker, and CI/CD tooling.',
-          'Applied monitoring, telemetry, and observability practices to improve platform reliability; supported incident troubleshooting and RCA.'
+          'Administered Solace PubSub+ messaging infrastructure, including Message VPNs, queues, topic subscriptions, and broker configurations.',
+          'Provided L2 application support, incident troubleshooting, escalation management, and ServiceNow ticket handling across production and disaster recovery environments.',
+          'Automated recurring operational tasks using Bash scripting, Docker, and CI/CD tooling.',
+          'Applied event-driven architecture practices to support platform reliability and operational efficiency.'
         ]
       },
       {
-        stage: 'STAGE 3',
+        stage: 'STAGE 4',
         company: 'IESOFT TECH',
         role: 'DevOps / Solace',
         dates: 'Apr 2024 - Jan 2026',
         location: 'Mumbai, India',
         bullets: [
-          'Managed physical Solace appliances, daily monitoring, monthly patching, and Production/Disaster Recovery operations across shifts.',
-          'Maintained 24/7 infrastructure availability; performed appliance health checks and operational troubleshooting.',
-          'Monitored Datadog dashboards and communicated platform status and incidents to clients.',
-          'Built Datadog and shell-script monitoring routines that reduced manual workload by 40%; supported incident management and RCA.'
+          'Managed enterprise Solace PubSub+ messaging infrastructure, physical appliances, and production/disaster recovery environments.',
+          'Supported 24/7 infrastructure operations, platform health checks, monthly patching, and production troubleshooting.',
+          'Provided L2 application support, incident resolution, SLA management, and escalation matrix-based incident handling.',
+          'Developed Datadog and Bash-based monitoring automation, reducing manual operational workload by 40%.',
+          'Performed infrastructure monitoring, root cause analysis, and client communication to support high availability and operational reliability.'
         ]
       },
       {
-        stage: 'STAGE 4',
+        stage: 'STAGE 5',
         company: 'SAPPHIRE',
         role: 'Cloud Trainee',
         dates: 'Apr 2022 - Aug 2023',
         location: 'Mumbai, India',
         bullets: [
-          'Managed multi-cloud hosting configurations and infrastructure migrations across AWS and Azure at SapphireInfoTech.',
-          'Provisioned AWS serverless environments and designed secure VPCs, subnets, and firewall rules.',
-          'Developed disaster-recovery policies and improved development-to-production turnaround time by 35%.',
-          'Supported Linux operations, server tuning, and system security.'
+          'Managed multi-cloud infrastructure provisioning, hosting configurations, and infrastructure migrations across AWS and Microsoft Azure.',
+          'Provisioned EC2 instances, configured IAM policies, managed S3 storage, and supported AWS Lambda-based serverless environments.',
+          'Configured secure cloud networking using VPCs, subnets, and firewall rules.',
+          'Supported Azure VM administration, CloudWatch monitoring, Linux system administration, and server performance tuning.',
+          'Developed disaster recovery policies and improved development-to-production turnaround time by 35%.'
         ]
       }
     ];
